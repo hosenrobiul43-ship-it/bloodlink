@@ -224,6 +224,7 @@
       @media (max-width:820px){footer.site .cols{grid-template-columns:1fr}}
       footer.site h3{color:#fff;font-size:17px;margin-bottom:10px}
       footer.site a{color:#c9d6e6;text-decoration:none;display:block;padding:5px 0;min-height:32px}
+      footer.site p a{display:inline;padding:0;min-height:0;text-decoration:underline;color:#fff}
       footer.site a:hover{color:#fff;text-decoration:underline}
       footer.site .fine{border-top:1px solid #27405e;padding:16px 0 22px;font-size:13.5px;color:#8fa5bf;display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between}
       .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:13px 20px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:92vw;text-align:center;box-shadow:var(--shadow)}
@@ -299,7 +300,7 @@
           <div class="wrap">
             <div class="sec-head">
               <h2 data-i18n="stats_h">BloodLink-এর বর্তমান চিত্র</h2>
-              <p data-i18n="stats_p">সেটআপ সম্পূর্ণ হলে এই সংখ্যাগুলো ডাটাবেজ থেকে সরাসরি আসবে। কোনো অনুমান বা সাজানো সংখ্যা কখনোই দেখানো হয় না।</p>
+              <p data-i18n="stats_p">এই সংখ্যাগুলো সরাসরি লাইভ ডাটাবেজ থেকে আসে। কোনো অনুমান বা সাজানো সংখ্যা কখনোই দেখানো হয় না।</p>
             </div>
             <div class="stats">
               <div class="stat"><b data-stat="donors">—</b><span data-i18n="stat_donors">অনুমোদিত রক্তদাতা</span></div>
@@ -747,6 +748,24 @@
                   <label for="vSkills" data-i18n="v_skills">দক্ষতা (ঐচ্ছিক)</label>
                   <input id="vSkills" type="text" placeholder="যেমন: ফটোগ্রাফি, প্রাথমিক চিকিৎসা" />
                 </div>
+                <div class="field">
+                  <label for="vGroup" data-i18n="v_group">রক্তের গ্রুপ (ঐচ্ছিক)</label>
+                  <select id="vGroup">
+                    <option value="" data-i18n="sel_choose6">— নির্বাচন করুন —</option>
+                    <option value="A+">A+</option>
+                    <option value="A-">A-</option>
+                    <option value="B+">B+</option>
+                    <option value="B-">B-</option>
+                    <option value="O+">O+</option>
+                    <option value="O-">O-</option>
+                    <option value="AB+">AB+</option>
+                    <option value="AB-">AB-</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="vLast" data-i18n="v_last">শেষ রক্তদানের তারিখ (ঐচ্ছিক)</label>
+                  <input id="vLast" type="date" />
+                </div>
                 <div class="field full">
                   <label class="checkline"><input type="checkbox" id="vConsent" /><span><span data-i18n="v_consent">আমি সম্মতি দিচ্ছি যে BloodLink স্বেচ্ছাসেবী সমন্বয়ের উদ্দেশ্যে আমার তথ্য ব্যবহার করতে পারে।</span> <span class="req">*</span></span></label>
                   <span class="err" data-i18n="err_vconsent">সম্মতি আবশ্যক</span>
@@ -935,8 +954,8 @@
               <li data-i18n="about_l5">কারো ব্যক্তিগত তথ্য তৃতীয় পক্ষের কাছে বিক্রি বা হস্তান্তর করা হয় না।</li>
             </ul>
             <h2 data-i18n="about_h4">প্রতিষ্ঠাতা — রবিউল হোসেন</h2>
-            <p data-i18n="about_p3">BloodLink-এর প্রতিষ্ঠাতা রবিউল হোসেন (Robiul Hosen)। তিনি চট্টগ্রাম কলেজে রাষ্ট্রবিজ্ঞানে BSS (Hons.)-এ অধ্যয়নরত, Propel Coaching Center-এর একজন শিক্ষক এবং চন্দনাইশ, চট্টগ্রাম, বাংলাদেশের বাসিন্দা। তিনি My Digital Library-এরও প্রতিষ্ঠাতা। BloodLink তাঁর একটি পৃথক, স্বেচ্ছাসেবী সামাজিক সেবা প্রকল্প — যাতে জরুরি মুহূর্তে রক্তদাতা ও রোগীর পরিবার নিরাপদে যুক্ত হতে পারে।</p>
-            <p data-i18n="about_p4">Founder: Robiul Hosen (রবিউল হোসেন) — BSS (Hons.) in Political Science student at Chittagong College, instructor at Propel Coaching Center, from Chandanaish, Chattogram, Bangladesh; also founder of My Digital Library.</p>
+            <p data-i18n="about_p3">BloodLink-এর প্রতিষ্ঠাতা রবিউল হোসেন (Robiul Hosen)। তিনি চট্টগ্রাম কলেজে রাষ্ট্রবিজ্ঞানে BSS (Hons.)-এ অধ্যয়নরত, Propel Coaching Center-এর একজন শিক্ষক এবং চন্দনাইশ, চট্টগ্রাম, বাংলাদেশের বাসিন্দা। তিনি <a href="https://hosenrobiul43-ship-it.github.io/my-digital-library/" target="_blank" rel="noopener">My Digital Library</a>-এরও প্রতিষ্ঠাতা। BloodLink তাঁর একটি পৃথক, স্বেচ্ছাসেবী সামাজিক সেবা প্রকল্প — যাতে জরুরি মুহূর্তে রক্তদাতা ও রোগীর পরিবার নিরাপদে যুক্ত হতে পারে।</p>
+            <p data-i18n="about_p4">Founder: Robiul Hosen (রবিউল হোসেন) — BSS (Hons.) in Political Science student at Chittagong College, instructor at Propel Coaching Center, from Chandanaish, Chattogram, Bangladesh; also founder of <a href="https://hosenrobiul43-ship-it.github.io/my-digital-library/" target="_blank" rel="noopener">My Digital Library</a>.</p>
           </div>
         </div>
       </section>
@@ -1163,7 +1182,7 @@ service cloud.firestore {
                   <tr><td><b>donationHistory</b></td><td>uid, date, place, org, note, status (pending/verified)</td></tr>
                   <tr><td><b>notifications</b></td><td>uid ('all' = সবার জন্য), type, title, body, link, read, createdAt</td></tr>
                   <tr><td><b>campaigns</b></td><td>title, date, time, venue, organizer, contact, limit, description, status</td></tr>
-                  <tr><td><b>volunteers</b></td><td>name, phone, email, district, upazila, role, availability, skills, status</td></tr>
+                  <tr><td><b>volunteers</b></td><td>name, phone, email, district, upazila, role, availability, skills, bloodGroup, lastDonation, status</td></tr>
                   <tr><td><b>adminSettings</b></td><td>reminderIntervalDays, push রিলের ঠিকানা (শুধু অ্যাডমিন বদলাতে পারেন)</td></tr>
                   <tr><td><b>activityLogs</b></td><td>actor, action, target, createdAt — শুধু অ্যাডমিন দেখতে পান, বদলানো যায় না</td></tr>
                 </tbody>
@@ -1273,7 +1292,7 @@ function sendTopicPush_(topic, title, message) {
           <div>
             <h3>BloodLink — Blood Donation Network</h3>
             <p style="margin:0;max-width:32em">এক ব্যাগ রক্ত, বাঁচাতে পারে একটি প্রাণ। চন্দনাইশ ও চট্টগ্রাম থেকে শুরু করে সারা বাংলাদেশের জন্য একটি স্বেচ্ছাসেবী, অলাভজনক রক্তদান নেটওয়ার্ক। প্রতিটি প্রোফাইল ও অনুরোধ অ্যাডমিন যাচাইকৃত।</p>
-            <p style="margin:12px 0 0;max-width:32em" data-i18n="foot_founder">প্রতিষ্ঠাতা: রবিউল হোসেন (Robiul Hosen) — চট্টগ্রাম কলেজে রাষ্ট্রবিজ্ঞানে BSS (Hons.)-এর শিক্ষার্থী, Propel Coaching Center-এর শিক্ষক, চন্দনাইশ, চট্টগ্রাম থেকে; My Digital Library-এরও প্রতিষ্ঠাতা।</p>
+            <p style="margin:12px 0 0;max-width:32em" data-i18n="foot_founder">প্রতিষ্ঠাতা: রবিউল হোসেন (Robiul Hosen) — চট্টগ্রাম কলেজে রাষ্ট্রবিজ্ঞানে BSS (Hons.)-এর শিক্ষার্থী, Propel Coaching Center-এর শিক্ষক, চন্দনাইশ, চট্টগ্রাম থেকে; <a href="https://hosenrobiul43-ship-it.github.io/my-digital-library/" target="_blank" rel="noopener">My Digital Library</a>-এরও প্রতিষ্ঠাতা।</p>
           </div>
           <div>
             <h3 data-i18n="foot_links">গুরুত্বপূর্ণ লিংক</h3>
@@ -1382,7 +1401,7 @@ function sendTopicPush_(topic, title, message) {
       hero_p2:'Starting from Chattogram and Chandanaish — a verified donor network for all of Bangladesh. Every profile and request is admin-verified; phone numbers are shown only with donor consent.',
       cta_find:'Find a Donor', cta_become:'Become a Donor', cta_request:'Request Blood',
       hero_cap:'A voluntary blood donation camp — one donation can save up to three lives.',
-      stats_h:'BloodLink at a glance', stats_p:'Once the setup is complete, these numbers will come directly from the database. Estimated or fabricated numbers are never shown.',
+      stats_h:'BloodLink at a glance', stats_p:'These numbers come directly from the live database. Estimated or fabricated numbers are never shown.',
       stat_donors:'Approved donors', stat_available:'Ready to donate now', stat_requests:'Active blood requests', stat_fulfilled:'Requests fulfilled',
       groups_h:'Donors by blood group', groups_p:'How many approved donors are in each group — tap a group to see its donors.',
       how_h:'How BloodLink works',
@@ -1414,7 +1433,7 @@ function sendTopicPush_(topic, title, message) {
       r_notify:'Notify me when blood is requested in my area.',
       r_consent:'I consent to BloodLink storing and processing my information for the purpose of matching blood donors.',
       reg_btn:'Submit Registration', reg_note:'After submission your profile stays \u2018pending approval\u2019. Nothing is published without admin approval.',
-      sel_choose:'— Select —', sel_choose2:'— Select —', sel_choose3:'— Select —', sel_choose4:'— Select —', sel_choose5:'— Select —',
+      sel_choose:'— Select —', sel_choose2:'— Select —', sel_choose3:'— Select —', sel_choose4:'— Select —', sel_choose5:'— Select —', sel_choose6:'— Select —',
       sel_div_first:'Select a division first', sel_dist_first:'Select a district first', sel_upa_first:'Select an upazila first',
       err_name:'Please enter your name', err_group:'Select a blood group', err_group2:'Select a blood group', err_phone:'Enter a valid 11-digit mobile number (starting with 01)', err_phone2:'Enter a valid 11-digit mobile number (starting with 01)',
       err_email:'Enter a valid email address', err_div:'Select a division', err_dist:'Select a district', err_dist2:'Select a district', err_upa:'Select an upazila', err_consent:'Consent is required to register', err_consent2:'Consent is required to publish the request',
@@ -1428,7 +1447,7 @@ function sendTopicPush_(topic, title, message) {
       allreq_h:'All active requests',
       camppage_h:'Blood Donation Campaigns', camppage_p:'Upcoming campaigns. To donate at a campaign, contact the organiser, or register as a volunteer.',
       volpage_h:'Volunteer Registration', volpage_p:'Volunteers are the heart of BloodLink — campaign organising, emergency coordination and local support. After registration an admin approves and assigns roles.',
-      v_name:'Name', v_phone:'Mobile number', v_email:'Email (optional)', v_district:'District', v_upazila:'Upazila', v_role:'Preferred role', v_avail:'When can you give time?', v_skills:'Skills (optional)',
+      v_name:'Name', v_phone:'Mobile number', v_email:'Email (optional)', v_district:'District', v_upazila:'Upazila', v_role:'Preferred role', v_avail:'When can you give time?', v_skills:'Skills (optional)', v_group:'Blood group (optional)', v_last:'Last donation date (optional)',
       role_campaign:'Campaign organising', role_coord:'Emergency coordination', role_promo:'Promotion & awareness', role_data:'Data checking & support',
       v_consent:'I consent to BloodLink using my information for volunteer coordination.',
       vol_btn2:'Submit Registration', err_vname:'Enter your name', err_vphone:'Enter a valid 11-digit mobile number', err_vdist:'Select a district', err_vconsent:'Consent is required',
@@ -1456,7 +1475,7 @@ function sendTopicPush_(topic, title, message) {
       about_h2:'Why BloodLink?', about_p2:'In an emergency, families often face harassment calling unknown numbers for blood, while many willing donors never learn where blood is needed. BloodLink brings both sides together with verified profiles, admin approval and consent-based contact.',
       about_h3:'Our principles',
       about_l1:'No donor or request is published without admin verification.', about_l2:'Phone numbers are shown only with the donor\u2019s explicit consent; exact home addresses never.', about_l3:'Selling blood or any payment for blood is completely prohibited — donation is voluntary and free.', about_l4:'BloodLink never publishes fake statistics, fake requests or fabricated information.', about_l5:'Personal information is never sold or handed to third parties.',
-      about_h4:'Founder — Robiul Hosen', about_p3:'BloodLink was founded by Robiul Hosen (রবিউল হোসেন). He is a BSS (Hons.) in Political Science student at Chittagong College, an instructor at Propel Coaching Center, and from Chandanaish, Chattogram, Bangladesh. He is also the founder of My Digital Library. BloodLink is his separate voluntary social-service project to safely connect donors and patients\u2019 families in an emergency.', about_p4:'Founder: Robiul Hosen (রবিউল হোসেন) — BSS (Hons.) in Political Science student at Chittagong College, instructor at Propel Coaching Center, from Chandanaish, Chattogram, Bangladesh; also founder of My Digital Library.',
+      about_h4:'Founder — Robiul Hosen', about_p3:'BloodLink was founded by Robiul Hosen (রবিউল হোসেন). He is a BSS (Hons.) in Political Science student at Chittagong College, an instructor at Propel Coaching Center, and from Chandanaish, Chattogram, Bangladesh. He is also the founder of <a href="https://hosenrobiul43-ship-it.github.io/my-digital-library/" target="_blank" rel="noopener">My Digital Library</a>. BloodLink is his separate voluntary social-service project to safely connect donors and patients\u2019 families in an emergency.', about_p4:'Founder: Robiul Hosen (রবিউল হোসেন) — BSS (Hons.) in Political Science student at Chittagong College, instructor at Propel Coaching Center, from Chandanaish, Chattogram, Bangladesh; also founder of <a href="https://hosenrobiul43-ship-it.github.io/my-digital-library/" target="_blank" rel="noopener">My Digital Library</a>.',
       contact_h:'Contact', contact_p:'For questions, feedback, campaign organising or correcting wrong information, get in touch.',
       contact_area_h:'Service area', contact_area_p:'Starting with Chandanaish Upazila and Chattogram District — expanding across Bangladesh in phases.',
       contact_base:'Base:', contact_base_v:'Barama, Chandanaish, Chattogram, Bangladesh',
@@ -1467,7 +1486,7 @@ function sendTopicPush_(topic, title, message) {
       contact_report_h:'Report wrong information', contact_report_p:'If you spot wrong or suspicious information in a profile or request, tell the admin — it will be verified and acted on quickly. Spam or abusive accounts are suspended.',
       privacy_h:'Privacy Policy', terms_h:'Terms & Conditions',
       foot_links:'Important links', foot_vol:'Become a volunteer', foot_info:'Information', foot_contact:'Contact', foot_privacy:'Privacy Policy', foot_terms:'Terms & Conditions', foot_setup:'Firebase Setup Guide',
-      foot_rights:'A voluntary initiative. Selling blood is completely prohibited.', foot_by:'Founder: Robiul Hosen (রবিউল হোসেন)', foot_founder:'Founder: Robiul Hosen (রবিউল হোসেন) — BSS (Hons.) in Political Science student at Chittagong College, instructor at Propel Coaching Center, from Chandanaish, Chattogram; also founder of My Digital Library.', foot_area:'Chandanaish, Chattogram, Bangladesh',
+      foot_rights:'A voluntary initiative. Selling blood is completely prohibited.', foot_by:'Founder: Robiul Hosen (রবিউল হোসেন)', foot_founder:'Founder: Robiul Hosen (রবিউল হোসেন) — BSS (Hons.) in Political Science student at Chittagong College, instructor at Propel Coaching Center, from Chandanaish, Chattogram; also founder of <a href="https://hosenrobiul43-ship-it.github.io/my-digital-library/" target="_blank" rel="noopener">My Digital Library</a>.', foot_area:'Chandanaish, Chattogram, Bangladesh',
       home_credit:'BloodLink was founded by Robiul Hosen (রবিউল হোসেন) — BSS (Hons.) in Political Science student at Chittagong College, instructor at Propel Coaching Center, from Chandanaish, Chattogram; also founder of My Digital Library.', home_credit_link:'Learn more about the founder →',
       admin_foot:'BloodLink — Founder: Robiul Hosen (রবিউল হোসেন), Chandanaish, Chattogram · Founder of My Digital Library · This panel is for authorised admins only.',
       q_level:'Emergency Level', q_statusinfo:'Request status flow'
@@ -1925,7 +1944,7 @@ function sendTopicPush_(topic, title, message) {
       $('adminVolunteers').innerHTML = state.volunteers.length
         ? state.volunteers.map(v =>
           '<div class="listrow"><div class="top"><h3>' + esc(v.name) + '</h3><span class="pill ' + (v.status === 'approved' ? 'pill-green' : 'pill-amber') + '">' + esc(statusLabel(v.status)) + '</span></div>' +
-          '<p class="meta">' + esc([v.upazila, v.district].filter(Boolean).join(', ')) + ' · ' + esc(v.phone || '') + ' · ' + esc(v.role || '') + (v.skills ? ' · ' + esc(v.skills) : '') + '</p>' +
+          '<p class="meta">' + esc([v.upazila, v.district].filter(Boolean).join(', ')) + ' · ' + esc(v.phone || '') + ' · ' + esc(v.role || '') + (v.skills ? ' · ' + esc(v.skills) : '') + (v.bloodGroup ? ' · ' + (state.lang === 'en' ? 'Blood group: ' : 'রক্তের গ্রুপ: ') + esc(v.bloodGroup) : '') + (v.lastDonation ? ' · ' + (state.lang === 'en' ? 'Last donation: ' : 'শেষ রক্তদান: ') + fmtDate(v.lastDonation) : '') + '</p>' +
           '<p style="margin:8px 0 0;display:flex;gap:8px">' +
           (v.status !== 'approved' ? '<button class="btn btn-red small" type="button" data-vol-approve="' + esc(v.id) + '">' + (state.lang === 'en' ? 'Approve' : 'অনুমোদন') + '</button>' : '') +
           '<button class="btn btn-quiet small" type="button" data-vol-del="' + esc(v.id) + '">' + (state.lang === 'en' ? 'Delete' : 'মুছুন') + '</button></p></div>').join('')
@@ -2190,6 +2209,7 @@ function sendTopicPush_(topic, title, message) {
             name: $('vName').value.trim(), phone: $('vPhone').value.trim(), email: $('vEmail').value.trim(),
             district: $('vDistrict').value, upazila: $('vUpazila').value.trim(), role: $('vRole').value,
             availability: $('vAvail').value.trim(), skills: $('vSkills').value.trim(),
+            bloodGroup: $('vGroup').value, lastDonation: $('vLast').value,
             consent: true, status: 'pending',
             createdAt: firebase.firestore.FieldValue.serverTimestamp()
           });
@@ -2283,7 +2303,7 @@ function sendTopicPush_(topic, title, message) {
           showNote('annNote','ok', state.lang==='en' ? 'Announcement published to all dashboards.' : 'ঘোষণা সবার ড্যাশবোর্ডে প্রকাশিত হয়েছে।');
         } catch(err){ showNote('annNote','err', err.message); }
       });
-      $('volExport').addEventListener('click', () => download('bloodlink-volunteers.csv', toCSV(state.volunteers, ['name','phone','email','district','upazila','role','availability','skills','status']), 'text/csv'));
+      $('volExport').addEventListener('click', () => download('bloodlink-volunteers.csv', toCSV(state.volunteers, ['name','phone','email','district','upazila','role','availability','skills','bloodGroup','lastDonation','status']), 'text/csv'));
 
       /* gap calculator */
       $('gapForm').addEventListener('submit', e => {
