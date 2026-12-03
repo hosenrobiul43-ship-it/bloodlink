@@ -89,6 +89,36 @@
       .dbstrip.ok{background:var(--green-soft)} .dbstrip.ok .dot{background:var(--green)}
       .dbstrip a{font-weight:700}
 
+      /* ---------- login / follow / share ---------- */
+      .topauth{flex:none;text-decoration:none}
+      nav.main a.authnav{color:var(--red);font-weight:700}
+      @media (max-width:640px){ .brand .tag{display:none} .langtoggle button{padding:8px 10px;font-size:13.5px} }
+      @media (max-width:480px){
+        .wrap{padding:0 12px}
+        .topbar{gap:7px;flex-wrap:nowrap}
+        .brand{gap:7px;min-width:0}
+        .brand .mark{width:32px;height:32px}
+        .brand .name{font-size:18px;white-space:nowrap}
+        .langtoggle button{padding:6px 7px;font-size:13px;min-height:34px}
+        .topauth{padding:7px 11px;min-height:36px;font-size:14.5px;white-space:nowrap}
+        .burger{width:37px;height:37px}
+      }
+      .fsband{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px;display:flex;gap:22px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+      .fsband h2{font-size:clamp(21px,2.6vw,27px)}
+      .fsband p{color:var(--ink-2);margin:8px 0 0;max-width:36em}
+      .fs-actions{display:flex;flex-direction:column;gap:12px;flex:none}
+      .sharebtns{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+      .sbtn{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;font-size:14.5px;text-decoration:none;cursor:pointer;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:42px}
+      .sbtn:hover{border-color:var(--ink-3)}
+      .sbtn-fb{background:#1877F2;border-color:#1877F2;color:#fff}
+      .sbtn-wa{background:#25D366;border-color:#25D366;color:#fff}
+      .sbtn-tg{background:#229ED9;border-color:#229ED9;color:#fff}
+      .fbbtn{background:#1877F2;color:#fff}
+      .fbbtn:hover{background:#1464cc}
+      .footfs{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0 0}
+      footer.site .sbtn{background:transparent;color:#fff;border-color:#5b7ba3}
+      footer.site .sbtn-fb{background:#1877F2;border-color:#1877F2;color:#fff}
+
       /* ---------- hero ---------- */
       .hero{background:linear-gradient(135deg,#8E0000 0%,#C62828 58%,#d32f2f 100%);color:#fff}
       .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;padding-top:48px;padding-bottom:48px;align-items:center}
@@ -259,12 +289,14 @@
             <button type="button" id="langBn" aria-pressed="true">বাংলা</button>
             <button type="button" id="langEn" aria-pressed="false">EN</button>
           </div>
+          <a class="btn btn-red small auth-nav topauth" id="topAuthBtn" href="#/login" data-mode="login">লগইন</a>
           <button class="burger" id="burger" aria-expanded="false" aria-label="Menu">
             <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
           </button>
         </div>
         <nav class="main" id="mainnav" aria-label="Main">
           <a href="#/home" data-nav="home" data-i18n="nav_home">হোম</a>
+          <a href="#/login" class="authnav auth-nav" id="navAuthBtn" data-mode="login">লগইন</a>
           <a href="#/find" data-nav="find" data-i18n="nav_find">রক্তদাতা খুঁজুন</a>
           <a href="#/request" data-nav="request" data-i18n="nav_request">রক্তের অনুরোধ</a>
           <a href="#/emergency" data-nav="emergency" data-i18n="nav_emergency">জরুরি অনুরোধ</a>
@@ -436,6 +468,27 @@
             <h2 style="font-size:clamp(23px,3vw,30px)" data-i18n="vol_h">স্বেচ্ছাসেবী হিসেবে যুক্ত হোন</h2>
             <p style="color:var(--ink-2)" data-i18n="vol_p">ক্যাম্পেইন আয়োজন, জরুরি সমন্বয় কিংবা এলাকাভিত্তিক সহায়তা — আপনার সময় ও দক্ষতাই কারো জীবন বাঁচাতে পারে।</p>
             <a class="btn btn-red" href="#/volunteer" data-i18n="vol_btn">স্বেচ্ছাসেবী নিবন্ধন</a>
+          </div>
+        </section>
+
+        <section class="block">
+          <div class="wrap">
+            <div class="fsband">
+              <div>
+                <h2 data-i18n="fs_h">BloodLink-কে ফলো করুন ও শেয়ার করুন</h2>
+                <p data-i18n="fs_p">ফেসবুকে ফলো করলে নতুন রক্তদান ক্যাম্পেইন আর জরুরি রক্তের অনুরোধের খবর সবার আগে পাবেন। শেয়ার করলে আপনার বন্ধুরাও এই নেটওয়ার্কে যুক্ত হতে পারবেন — একটি শেয়ারই হয়তো কারো জীবন বাঁচাবে।</p>
+              </div>
+              <div class="fs-actions">
+                <a class="btn fbbtn" href="https://www.facebook.com/61564301917226" target="_blank" rel="noopener"><span data-i18n="fs_follow">ফেসবুকে ফলো করুন</span></a>
+                <div class="sharebtns">
+                  <button class="btn btn-red js-share-native" type="button" data-i18n="fs_share">শেয়ার করুন</button>
+                  <a class="sbtn sbtn-fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fhosenrobiul43-ship-it.github.io%2Fbloodlink%2F" target="_blank" rel="noopener">Facebook</a>
+                  <a class="sbtn sbtn-wa" href="https://wa.me/?text=BloodLink%20-%20Blood%20Donation%20Network%3A%20https%3A%2F%2Fhosenrobiul43-ship-it.github.io%2Fbloodlink%2F" target="_blank" rel="noopener">WhatsApp</a>
+                  <a class="sbtn sbtn-tg" href="https://t.me/share/url?url=https%3A%2F%2Fhosenrobiul43-ship-it.github.io%2Fbloodlink%2F&amp;text=BloodLink%20-%20Blood%20Donation%20Network" target="_blank" rel="noopener">Telegram</a>
+                  <button class="sbtn js-copy-link" type="button" data-i18n="fs_copy">লিংক কপি করুন</button>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -1117,6 +1170,11 @@
             <h3>BloodLink — Blood Donation Network</h3>
             <p style="margin:0;max-width:32em" data-i18n="foot_intro">এক ব্যাগ রক্ত, বাঁচাতে পারে একটি প্রাণ। চন্দনাইশ ও চট্টগ্রাম থেকে শুরু করে সারা বাংলাদেশের জন্য একটি স্বেচ্ছাসেবী, অলাভজনক রক্তদান নেটওয়ার্ক। প্রতিটি প্রোফাইল ও অনুরোধ অ্যাডমিন যাচাইকৃত।</p>
             <p style="margin:12px 0 0;max-width:32em" data-i18n="foot_founder">প্রতিষ্ঠাতা: রবিউল হোসেন (Robiul Hosen) — চট্টগ্রাম কলেজে রাষ্ট্রবিজ্ঞানে BSS (Hons.)-এর শিক্ষার্থী, Propel Coaching Center-এর শিক্ষক, চন্দনাইশ, চট্টগ্রাম থেকে; <a href="https://hosenrobiul43-ship-it.github.io/my-digital-library/" target="_blank" rel="noopener">My Digital Library</a>-এরও প্রতিষ্ঠাতা।</p>
+            <p class="footfs">
+              <a class="sbtn sbtn-fb" href="https://www.facebook.com/61564301917226" target="_blank" rel="noopener" data-i18n="fs_follow">ফেসবুকে ফলো করুন</a>
+              <button class="sbtn js-share-native" type="button" data-i18n="fs_share">শেয়ার করুন</button>
+              <button class="sbtn js-copy-link" type="button" data-i18n="fs_copy">লিংক কপি করুন</button>
+            </p>
           </div>
           <div>
             <h3 data-i18n="foot_links">গুরুত্বপূর্ণ লিংক</h3>
@@ -1167,6 +1225,8 @@
     /* FCM Web Push-এর জন্য (ঐচ্ছিক): Firebase Console → Project settings
        → Cloud Messaging → Web Push certificates থেকে VAPID key বসান। */
     const FCM_VAPID_KEY = "";
+    /* সাইটের প্রকাশিত ঠিকানা — শেয়ার লিংকে এটাই ব্যবহৃত হয়। */
+    const SITE_URL = 'https://hosenrobiul43-ship-it.github.io/bloodlink/';
 
     const BLOOD_GROUPS = ['A+','A-','B+','B-','AB+','AB-','O+','O-'];
     const COMPAT = {
@@ -1217,6 +1277,9 @@
     const I18N = { en: {
       tagline:'One bag of blood can save a life.',
       nav_home:'Home', nav_find:'Find Donors', nav_request:'Request Blood', nav_emergency:'Emergency', nav_campaigns:'Campaigns', nav_dashboard:'My Dashboard', nav_about:'About', nav_register:'Become a Donor',
+      fs_h:'Follow & share BloodLink',
+      fs_p:'Follow on Facebook to hear about new blood donation campaigns and emergency requests first. Share so your friends can join this network too — one share could save a life.',
+      fs_follow:'Follow on Facebook', fs_share:'Share', fs_copy:'Copy link',
       setup_link:'View the setup guide',
       hero_kicker:'One bag of blood can save a life.',
       hero_h:'BloodLink is beside you <span class="hl">when blood is needed</span>',
@@ -1471,6 +1534,7 @@
           if(state.lang === 'bn' && o.textContent === pair[1]) o.textContent = pair[0];
         });
       });
+      renderAuthNav();
       renderDynamic();
     }
 
@@ -1478,18 +1542,90 @@
     const ROUTES = ['home','find','register','request','emergency','campaigns','volunteer','dashboard','admin','about','contact','privacy','terms','setup'];
     function currentRoute(){
       const h = (location.hash || '#/home').replace('#/','').split('?')[0];
+      if(h === 'login') return 'dashboard';
       return ROUTES.includes(h) ? h : 'home';
     }
     function renderRoute(){
+      const raw = (location.hash || '#/home').replace('#/','').split('?')[0];
       const r = currentRoute();
       document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + r));
       document.querySelectorAll('nav.main a[data-nav]').forEach(a => {
         if(a.getAttribute('data-nav') === r) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
       });
+      if(raw === 'login'){
+        document.querySelectorAll('nav.main a[data-nav="dashboard"]').forEach(a => a.removeAttribute('aria-current'));
+        const nl = $('navAuthBtn'); if(nl) nl.setAttribute('aria-current','page');
+        if(!state.user){ const em = $('liEmail'); if(em) setTimeout(() => { try { em.focus({ preventScroll: true }); } catch(e){} }, 80); }
+      }
       document.getElementById('mainnav').classList.remove('open');
       document.getElementById('burger').setAttribute('aria-expanded','false');
       window.scrollTo(0,0);
     }
+
+    /* ---------------- login nav + follow/share ---------------- */
+    function renderAuthNav(){
+      const en = state.lang === 'en';
+      document.querySelectorAll('.auth-nav').forEach(el => {
+        if(state.user){
+          el.textContent = en ? 'Log out' : 'লগআউট';
+          el.setAttribute('href', '#/home');
+          el.dataset.mode = 'logout';
+        } else {
+          el.textContent = en ? 'Log in' : 'লগইন';
+          el.setAttribute('href', '#/login');
+          el.dataset.mode = 'login';
+        }
+      });
+    }
+    function shareSite(){
+      const text = state.lang === 'en'
+        ? 'BloodLink — Blood Donation Network. One bag of blood can save a life. Find verified blood donors in Bangladesh.'
+        : 'BloodLink — রক্তদান নেটওয়ার্ক। এক ব্যাগ রক্ত, বাঁচাতে পারে একটি প্রাণ। যাচাইকৃত রক্তদাতা খুঁজুন।';
+      if(navigator.share){
+        navigator.share({ title: 'BloodLink', text: text, url: SITE_URL }).catch(() => {});
+      } else {
+        copySiteLink();
+      }
+    }
+    function copySiteLink(){
+      const done = () => toast(state.lang === 'en' ? 'Link copied.' : 'লিংক কপি হয়েছে।');
+      const fallback = () => {
+        const ta = document.createElement('textarea');
+        ta.value = SITE_URL; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); }
+        catch(e){ toast(state.lang === 'en' ? 'Copy failed — the link is: ' + SITE_URL : 'কপি করা যায়নি — লিংকটি হলো: ' + SITE_URL); }
+        ta.remove();
+      };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(SITE_URL).then(done).catch(fallback);
+      } else fallback();
+    }
+    function shareRequest(id){
+      const r = state.requests.find(x => x.id === id); if(!r) return;
+      const text = state.lang === 'en'
+        ? 'Blood needed: ' + (r.bloodGroup || '') + ' for patient ' + (r.patient || '') + (r.hospital ? ' at ' + r.hospital : '') + '. Details on BloodLink.'
+        : 'রক্ত প্রয়োজন: ' + (r.bloodGroup || '') + ' — রোগী: ' + (r.patient || '') + (r.hospital ? ', ' + r.hospital : '') + '। বিস্তারিত BloodLink-এ দেখুন।';
+      const url = SITE_URL + '#/emergency';
+      if(navigator.share){
+        navigator.share({ title: 'BloodLink', text: text, url: url }).catch(() => {});
+      } else {
+        window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url) + '&quote=' + encodeURIComponent(text), '_blank', 'noopener');
+      }
+    }
+    document.addEventListener('click', e => {
+      const authEl = e.target.closest('.auth-nav');
+      if(authEl && authEl.dataset.mode === 'logout'){
+        e.preventDefault();
+        if(state.auth) state.auth.signOut();
+        toast(state.lang === 'en' ? 'Logged out.' : 'লগআউট হয়েছে।');
+        return;
+      }
+      if(e.target.closest('.js-share-native')){ shareSite(); return; }
+      if(e.target.closest('.js-copy-link')){ copySiteLink(); return; }
+      const sr = e.target.closest('[data-share-req]');
+      if(sr) shareRequest(sr.getAttribute('data-share-req'));
+    });
     window.addEventListener('hashchange', renderRoute);
 
     /* ---------------- small helpers ---------------- */
@@ -1641,6 +1777,7 @@
       const emg = r.emergency ? '<span class="pill pill-red">' + (state.lang === 'en' ? 'EMERGENCY' : 'জরুরি') + '</span>' : '';
       const fulfill = showFulfill && r.status !== 'fulfilled'
         ? '<button class="btn btn-navy small" type="button" data-fulfill="' + esc(r.id) + '">' + (state.lang === 'en' ? 'Mark as Fulfilled' : 'পূরণ হয়েছে চিহ্নিত করুন') + '</button>' : '';
+      const shareBtn = '<button class="btn btn-quiet small" type="button" data-share-req="' + esc(r.id) + '">' + (state.lang === 'en' ? 'Share' : 'শেয়ার করুন') + '</button>';
       return '<div class="listrow"><div class="top"><span class="bloodbadge">' + esc(r.bloodGroup) + '</span>' + emg +
         '<span class="pill pill-navy">' + esc(statusLabel(r.status)) + '</span>' +
         '<h3>' + (state.lang === 'en' ? 'Patient: ' : 'রোগী: ') + esc(r.patient) + '</h3></div>' +
@@ -1650,7 +1787,7 @@
         (r.note ? '<p class="meta">' + esc(r.note) + '</p>' : '') +
         '<p style="margin:10px 0 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center">' +
         '<a class="btn btn-red small" href="tel:' + esc(r.contactPhone || '') + '">' + (state.lang === 'en' ? 'Contact: ' : 'যোগাযোগ: ') + esc(r.contactName || '') + ' · ' + esc(r.contactPhone || '') + '</a>' +
-        fulfill + '</p></div>';
+        fulfill + shareBtn + '</p></div>';
     }
     function campaignCard(c){
       return '<div class="card"><div class="top" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px"><span class="pill pill-red">' + fmtDate(c.date) + '</span>' +
@@ -2045,7 +2182,7 @@ function sendTopicPush_(topic, title, message) {
         gate.innerHTML = '<div class="empty"><b>' + (state.lang === 'en'
           ? 'The setup guide is for admins only. Please log in with an admin account to view it.'
           : 'সেটআপ গাইড শুধু অ্যাডমিনের জন্য। দেখতে হলে অ্যাডমিন অ্যাকাউন্ট দিয়ে লগইন করুন।') + '</b>' +
-          '<p style="margin:12px 0 0"><a class="btn btn-red small" href="#/dashboard">' + (state.lang === 'en' ? 'Go to login' : 'লগইন পেজে যান') + '</a></p></div>';
+          '<p style="margin:12px 0 0"><a class="btn btn-red small" href="#/login">' + (state.lang === 'en' ? 'Go to login' : 'লগইন পেজে যান') + '</a></p></div>';
       }
     }
     function renderDynamic(){
@@ -2142,7 +2279,7 @@ function sendTopicPush_(topic, title, message) {
         gate.innerHTML = notConnectedBox(); box.style.display = 'none'; return;
       }
       if(!state.user){
-        gate.innerHTML = '<div class="empty"><b>' + (state.lang === 'en' ? 'Please log in first from the Dashboard page.' : 'আগে ড্যাশবোর্ড পেজ থেকে লগইন করুন।') + '</b><p style="margin:10px 0 0"><a class="btn btn-red small" href="#/dashboard">' + (state.lang === 'en' ? 'Go to Dashboard' : 'ড্যাশবোর্ডে যান') + '</a></p></div>';
+        gate.innerHTML = '<div class="empty"><b>' + (state.lang === 'en' ? 'Please log in first.' : 'আগে লগইন করুন।') + '</b><p style="margin:10px 0 0"><a class="btn btn-red small" href="#/login">' + (state.lang === 'en' ? 'Go to login' : 'লগইন পেজে যান') + '</a></p></div>';
         box.style.display = 'none'; return;
       }
       if(state.role !== 'admin'){
@@ -2368,6 +2505,7 @@ function sendTopicPush_(topic, title, message) {
     }
     function onAuth(user){
       state.user = user || null;
+      renderAuthNav();
       $('authBox').style.display = user ? 'none' : 'block';
       $('dashBox').style.display = user ? 'block' : 'none';
       if(user){
