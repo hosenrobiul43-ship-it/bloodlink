@@ -1105,227 +1105,6 @@
           </div>
           <div id="setupGate" style="padding-bottom:50px"></div>
           <div class="prose" id="setupContent" style="max-width:52em">
-            <h2 data-i18n="setup_steps_h">ধাপে ধাপে প্রজেক্ট তৈরি</h2>
-            <div class="steplist">
-              <div class="st"><p data-i18n="setup_s1"><b>Firebase প্রজেক্ট খুলুন:</b> <a href="https://console.firebase.google.com" target="_blank" rel="noopener">console.firebase.google.com</a>-এ যান → “Create a project” → নাম দিন <b>bloodlink</b> → Google Analytics ছাড়াই চলবে (চাইলে চালু রাখতে পারেন) → Create।</p></div>
-              <div class="st"><p data-i18n="setup_s2"><b>লগইন চালু করুন:</b> বাম মেনুতে Build → Authentication → Get started → Sign-in method থেকে <b>Email/Password</b> এবং <b>Google</b> — দুটোই Enable করে Save করুন।</p></div>
-              <div class="st"><p data-i18n="setup_s3"><b>ডাটাবেজ তৈরি করুন:</b> Build → Firestore Database → Create database → <b>Production mode</b> নির্বাচন করে তৈরি করুন। (নিচের Security Rules বসালেই ডাটাবেজ সুরক্ষিত থাকবে।)</p></div>
-              <div class="st"><p data-i18n="setup_s4"><b>ওয়েব অ্যাপ যোগ করুন:</b> প্রজেক্টের হোমপেজে <b>&lt;/&gt;</b> (Web) আইকনে ক্লিক → অ্যাপের নাম দিন “BloodLink Web” → Register app। স্ক্রিনে <b>firebaseConfig</b> নামে একটি কোড-ব্লক দেখা যাবে — সেটাই এই সাইটের চাবি।</p></div>
-              <div class="st"><p data-i18n="setup_s5"><b>কনফিগ সংযুক্ত করুন:</b> firebaseConfig-এর মানগুলো কপি করে Muse-কে পাঠিয়ে দিন — এই পেজে বসিয়ে আবার তৈরি করে দেওয়া হবে। তৎক্ষণাৎ পরীক্ষা করতে চাইলে নিচের বাক্সে পুরো কনফিগ JSON পেস্ট করে “সংযোগ পরীক্ষা করুন” চাপুন (শুধু এই সেশনের জন্য সংযুক্ত হবে)। <i>দ্রষ্টব্য: ওয়েব কনফিগের apiKey গোপন পাসওয়ার্ড নয় — এটি প্রজেক্টের পরিচয় মাত্র; আসল সুরক্ষা দেয় Firestore Security Rules ও Authentication। তবু এটি শুধু নিজের প্রজেক্টের ক্ষেত্রেই ব্যবহার করুন।</i></p></div>
-              <div class="st"><p data-i18n="setup_s6"><b>Security Rules বসান:</b> Firestore Database → Rules ট্যাবে নিচের সম্পূর্ণ রুলস কপি-পেস্ট করে Publish করুন।</p></div>
-              <div class="st"><p data-i18n="setup_s7"><b>প্রথম অ্যাডমিন তৈরি করুন:</b> এই সাইটের ড্যাশবোর্ড পেজ থেকে নিজের ইমেইল দিয়ে অ্যাকাউন্ট খুলুন → Firebase Console → Firestore-এ <b>users</b> কালেকশনে নিজের ডকুমেন্টটি খুলুন → <b>role</b> ফিল্ডের মান <b>admin</b> করে দিন। এরপর এই সাইটে লগইন করলেই অ্যাডমিন প্যানেল খুলবে।</p></div>
-            </div>
-
-            <form class="formcard" id="cfgForm" style="max-width:none;margin-top:26px">
-              <h3 style="margin-bottom:10px" data-i18n="cfg_h">Firebase কনফিগ দিয়ে সংযোগ পরীক্ষা</h3>
-              <div class="formnote" id="cfgNote" role="alert"></div>
-              <div class="field">
-                <label for="cfgText" data-i18n="cfg_label">firebaseConfig (JSON আকারে পেস্ট করুন)</label>
-                <textarea id="cfgText" spellcheck="false" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","storageBucket":"...","messagingSenderId":"...","appId":"..."}'></textarea>
-                <span class="hint" data-i18n="cfg_hint">এই পরীক্ষামূলক সংযোগ শুধু বর্তমান সেশনে থাকে। স্থায়ীভাবে যুক্ত করতে কনফিগটি Muse-কে পাঠান।</span>
-              </div>
-              <p style="margin:14px 0 0"><button class="btn btn-red small" type="submit" data-i18n="cfg_btn">সংযোগ পরীক্ষা করুন</button></p>
-            </form>
-
-            <div class="codehead"><h3 data-i18n="rules_h">Firestore Security Rules (সম্পূর্ণ)</h3><button class="btn btn-quiet small" type="button" data-copy="rulesCode" data-i18n="copy_btn">কপি করুন</button></div>
-            <pre class="code"><code id="rulesCode">rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-
-    function signedIn() { return request.auth != null; }
-    function isAdmin() {
-      return signedIn() &amp;&amp;
-        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
-    }
-
-    // The user's own profile; only an admin can change the role
-    match /users/{uid} {
-      allow read: if signedIn() &amp;&amp; (request.auth.uid == uid || isAdmin());
-      allow create: if signedIn() &amp;&amp; request.auth.uid == uid
-        &amp;&amp; request.resource.data.role == 'member';
-      allow update: if isAdmin() || (signedIn() &amp;&amp; request.auth.uid == uid
-        &amp;&amp; request.resource.data.role == resource.data.role);
-      allow delete: if isAdmin();
-    }
-
-    // Donors: approved profiles are public; new registrations are always pending
-    match /donors/{docId} {
-      allow read: if resource.data.status == 'approved' || isAdmin()
-        || (signedIn() &amp;&amp; resource.data.uid == request.auth.uid);
-      allow create: if request.resource.data.status == 'pending';
-      allow update: if isAdmin()
-        || (signedIn() &amp;&amp; resource.data.uid == request.auth.uid
-            &amp;&amp; request.resource.data.status == resource.data.status);
-      allow delete: if isAdmin();
-    }
-
-    // Blood requests: approved requests are public; anyone can mark one fulfilled
-    match /bloodRequests/{docId} {
-      allow read: if resource.data.status in ['approved', 'contacted', 'fulfilled'] || isAdmin();
-      allow create: if request.resource.data.status == 'pending';
-      allow update: if isAdmin()
-        || (request.resource.data.status == 'fulfilled'
-            &amp;&amp; request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']));
-      allow delete: if isAdmin();
-    }
-
-    // Donation history: the owner or an admin only
-    match /donationHistory/{docId} {
-      allow read: if isAdmin() || (signedIn() &amp;&amp; resource.data.uid == request.auth.uid);
-      allow create: if signedIn() &amp;&amp; request.resource.data.uid == request.auth.uid
-        &amp;&amp; request.resource.data.status == 'pending';
-      allow update: if isAdmin();
-      allow delete: if isAdmin() || (signedIn() &amp;&amp; resource.data.uid == request.auth.uid);
-    }
-
-    // Notifications: one's own, or broadcasts sent to everyone (uid == 'all')
-    match /notifications/{docId} {
-      allow read: if isAdmin() || (signedIn()
-        &amp;&amp; (resource.data.uid == request.auth.uid || resource.data.uid == 'all'));
-      allow create, update, delete: if isAdmin();
-    }
-
-    match /campaigns/{docId} {
-      allow read: if true;
-      allow write: if isAdmin();
-    }
-
-    match /volunteers/{docId} {
-      allow read: if isAdmin();
-      allow create: if request.resource.data.status == 'pending';
-      allow update, delete: if isAdmin();
-    }
-
-    // Contact-page messages: anyone can send one; only an admin can read or manage them
-    match /messages/{docId} {
-      allow read, update, delete: if isAdmin();
-      allow create: if request.resource.data.status == 'new';
-    }
-
-    match /adminSettings/{docId} {
-      allow read: if true;
-      allow write: if isAdmin();
-    }
-
-    match /activityLogs/{docId} {
-      allow read: if isAdmin();
-      allow create: if isAdmin();
-      allow update, delete: if false;
-    }
-  }
-}</code></pre>
-
-            <h2 style="margin-top:34px" data-i18n="setup_collections_h">ডাটাবেজের গঠন (Firestore Collections)</h2>
-            <div class="tablewrap">
-              <table style="min-width:520px">
-                <thead><tr><th data-i18n="col_th1">Collection</th><th data-i18n="col_th2">প্রধান ফিল্ড</th></tr></thead>
-                <tbody>
-                  <tr><td><b>users</b></td><td>email, role (member/admin), prefs, createdAt</td></tr>
-                  <tr><td><b>donors</b></td><td>name, bloodGroup, phone, showPhone, division, district, upazila, union, lastDonation, totalDonations, availability, status (pending/approved/rejected), uid, email</td></tr>
-                  <tr><td><b>bloodRequests</b></td><td>patient, bloodGroup, bags, hospital, district, upazila, neededAt, emergency, contactName, contactPhone, status (pending/approved/contacted/fulfilled/cancelled/rejected)</td></tr>
-                  <tr><td><b>donationHistory</b></td><td>uid, date, place, org, note, status (pending/verified)</td></tr>
-                  <tr><td><b>notifications</b></td><td data-i18n="setup_col_notifs">uid ('all' = সবার জন্য), type, title, body, link, read, createdAt</td></tr>
-                  <tr><td><b>campaigns</b></td><td>title, date, time, venue, organizer, contact, limit, description, status</td></tr>
-                  <tr><td><b>volunteers</b></td><td>name, phone, email, district, upazila, role, availability, skills, bloodGroup, lastDonation, status</td></tr>
-                  <tr><td><b>messages</b></td><td data-i18n="setup_col_messages">name, contact, message, status (new) — যোগাযোগ পেজ থেকে আসা বার্তা; শুধু অ্যাডমিন দেখতে পান</td></tr>
-                  <tr><td><b>adminSettings</b></td><td data-i18n="setup_col_settings">reminderIntervalDays, push রিলের ঠিকানা (শুধু অ্যাডমিন বদলাতে পারেন)</td></tr>
-                  <tr><td><b>activityLogs</b></td><td data-i18n="setup_col_logs">actor, action, target, createdAt — শুধু অ্যাডমিন দেখতে পান, বদলানো যায় না</td></tr>
-                </tbody>
-              </table>
-            </div>
-
-            <h2 style="margin-top:34px" data-i18n="setup_push_h">পুশ নোটিফিকেশন: Apps Script রিলে (পরের ধাপ)</h2>
-            <p data-i18n="setup_push_p">ব্রাউজার বন্ধ থাকলেও পুশ পাঠাতে একটি নিরাপদ ব্যাকএন্ড লাগে। পেইড Cloud Functions ছাড়া ফ্রি উপায় হলো Google Apps Script রিলে: অ্যাডমিন জরুরি অনুরোধ অনুমোদন করলে এই রিলে FCM HTTP v1 API দিয়ে পুশ পাঠায়। সার্ভার-কী বা সার্ভিস অ্যাকাউন্টের গোপন তথ্য কখনো এই ওয়েবসাইটের কোডে রাখা হয় না — রিলে চলে আপনার নিজের Google অ্যাকাউন্টের OAuth দিয়ে। <b>টেস্ট না করে পুশ চালু বলা হবে না</b> — সেটআপ শেষে একটি টেস্ট নোটিফিকেশন পাঠিয়ে যাচাই করতে হবে। ততদিন নোটিফিকেশন ড্যাশবোর্ডের ভেতরেই (in-app) পৌঁছায়।</p>
-            <div class="steplist">
-              <div class="st"><p data-i18n="setup_push_s1"><b>Cloud প্রজেক্ট যুক্ত করুন:</b> Google Cloud Console-এ Firebase প্রজেক্টটিতেই <b>Firebase Cloud Messaging API</b> Enable করুন (সম্পূর্ণ ফ্রি)।</p></div>
-              <div class="st"><p data-i18n="setup_push_s2"><b>স্ক্রিপ্ট তৈরি করুন:</b> <a href="https://script.google.com" target="_blank" rel="noopener">script.google.com</a>-এ নতুন প্রজেক্ট খুলে নিচের কোডটি বসান; PROJECT_ID ও SHARED_SECRET নিজের মতো বদলে দিন। স্ক্রিপ্টটিকে একই Google Cloud প্রজেক্টের সঙ্গে যুক্ত করুন (Project Settings → Google Cloud Platform) যাতে ScriptApp.getOAuthToken() FCM-এর জন্য কাজ করে।</p></div>
-              <div class="st"><p data-i18n="setup_push_s3"><b>Web App হিসেবে Deploy করুন:</b> Deploy → Web app → Execute as: <b>Me</b> → Who has access: <b>Anyone</b> (অ্যাক্সেস SHARED_SECRET দিয়ে সুরক্ষিত থাকবে) → Deploy। প্রাপ্ত Web App URL টি Firestore-এর adminSettings ডকুমেন্টে রাখুন।</p></div>
-              <div class="st"><p data-i18n="setup_push_s4"><b>টেস্ট করুন:</b> নিজের ব্রাউজারে নোটিফিকেশনের অনুমতি দিয়ে একটি টেস্ট জরুরি অনুরোধ অনুমোদন করুন — পুশ এলে তবেই ধাপটি সম্পন্ন।</p></div>
-            </div>
-            <div class="codehead"><h3 data-i18n="script_h">Apps Script রিলে কোড</h3><button class="btn btn-quiet small" type="button" data-copy="scriptCode" data-i18n="copy_btn">কপি করুন</button></div>
-            <pre class="code"><code id="scriptCode">// BloodLink Notification Relay — Google Apps Script
-// FCM HTTP v1 push + optional email for approved emergency requests.
-// Deploy as Web App (Execute as: Me). Access is guarded by SHARED_SECRET.
-
-const PROJECT_ID = 'YOUR_FIREBASE_PROJECT_ID';
-const SHARED_SECRET = 'CHANGE_THIS_TO_A_LONG_RANDOM_SECRET';
-
-function doPost(e) {
-  var body = {};
-  try { body = JSON.parse(e.postData.contents || '{}'); } catch (err) {}
-  if (body.secret !== SHARED_SECRET) {
-    return json_({ ok: false, error: 'unauthorized' });
-  }
-  if (body.type === 'emergency') {
-    sendTopicPush_('emergency', body.title, body.message);
-  }
-  if (body.email) {
-    // MailApp quota on a consumer Gmail account: about 100
-    // recipients/day (quotas can change — check Google's docs).
-    MailApp.sendEmail(body.email, body.title, body.message);
-  }
-  return json_({ ok: true });
-}
-
-function json_(obj) {
-  return ContentService
-    .createTextOutput(JSON.stringify(obj))
-    .setMimeType(ContentService.MimeType.JSON);
-}
-
-// Uses the script owner's own OAuth token — no server key
-// or service-account secret is ever placed in website code.
-function sendTopicPush_(topic, title, message) {
-  var url = 'https://fcm.googleapis.com/v1/projects/' +
-    PROJECT_ID + '/messages:send';
-  var payload = {
-    message: {
-      topic: topic,
-      notification: { title: title, body: message },
-      webpush: { fcmOptions: { link: '/#/emergency' } }
-    }
-  };
-  UrlFetchApp.fetch(url, {
-    method: 'post',
-    contentType: 'application/json',
-    headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() },
-    payload: JSON.stringify(payload),
-    muteHttpExceptions: true
-  });
-}</code></pre>
-
-            <h2 style="margin-top:34px" data-i18n="setup_limits_h">ফ্রি সীমা (Spark প্ল্যান)</h2>
-            <div class="tablewrap">
-              <table style="min-width:520px">
-                <thead><tr><th data-i18n="lim_th1">সেবা</th><th data-i18n="lim_th2">ফ্রি সীমা (পরিবর্তনশীল — Firebase-এর দস্তাবেজে যাচাই করুন)</th></tr></thead>
-                <tbody>
-                  <tr><td data-i18n="lim1a">Firestore পড়া (reads)</td><td data-i18n="lim1b">দিনে প্রায় ৫০,০০০</td></tr>
-                  <tr><td data-i18n="lim2a">Firestore লেখা (writes)</td><td data-i18n="lim2b">দিনে প্রায় ২০,০০০</td></tr>
-                  <tr><td data-i18n="lim3a">Firestore সংরক্ষণ</td><td data-i18n="lim3b">প্রায় ১ GiB</td></tr>
-                  <tr><td data-i18n="lim4a">Authentication</td><td data-i18n="lim4b">ইমেইল/Google লগইন ফ্রি; ফোন-OTP-তে সীমা আছে</td></tr>
-                  <tr><td data-i18n="lim5a">FCM পুশ</td><td data-i18n="lim5b">বিনামূল্যে, বার্তার সংখ্যায় চার্জ নেই</td></tr>
-                  <tr><td data-i18n="lim6a">Apps Script MailApp</td><td data-i18n="lim6b">ব্যক্তিগত Gmail-এ দিনে প্রায় ১০০ প্রাপক</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <p data-i18n="setup_limits_note">সীমা ছাড়িয়ে গেলে সেদিনের জন্য সংশ্লিষ্ট সেবা থেমে যাবে — কোনো টাকা কাটা হবে না, কারণ Spark প্ল্যানে বিলিং অ্যাকাউন্টই থাকে না। Blaze প্ল্যানে নিজে থেকে আপগ্রেড করা হবে না।</p>
-
-            <h2 style="margin-top:34px" data-i18n="setup_backup_h">ব্যাকআপ ও এক্সপোর্ট</h2>
-            <p data-i18n="setup_backup_p">অ্যাডমিন প্যানেল থেকে রক্তদাতা ও স্বেচ্ছাসেবীদের তালিকা CSV আকারে ডাউনলোড করা যায়। পূর্ণ ডাটাবেজ ব্যাকআপের জন্য Firebase Console → Firestore → Export (শিডিউল করা এক্সপোর্টে Blaze লাগতে পারে; ম্যানুয়াল কপি হিসেবে CSV এক্সপোর্টই ফ্রি পথ)। মাসে অন্তত একবার CSV এক্সপোর্ট সংরক্ষণ করুন।</p>
-
-            <h2 style="margin-top:34px" data-i18n="setup_checklist_h">টেস্টিং চেকলিস্ট</h2>
-            <ul class="checklist">
-              <li data-i18n="setup_chk1">কনফিগ বসানোর পর হোমপেজের উপরে সবুজ “ডাটাবেজ সংযুক্ত” বার্তা আসে</li>
-              <li data-i18n="setup_chk2">রক্তদাতা নিবন্ধন জমা দিলে Firestore-এর donors-এ pending ডকুমেন্ট তৈরি হয়</li>
-              <li data-i18n="setup_chk3">অ্যাডমিন অনুমোদনের আগে প্রোফাইল খোঁজে পাওয়া যায় না; অনুমোদনের পর পাওয়া যায়</li>
-              <li data-i18n="setup_chk4">showPhone সম্মতি ছাড়া ফোন নম্বর কোথাও দেখা যায় না</li>
-              <li data-i18n="setup_chk5">রক্তের অনুরোধ অনুমোদনের পর জরুরি/সক্রিয় তালিকায় আসে; সময় পার হলে সরে যায়</li>
-              <li data-i18n="setup_chk6">দ্বিতীয় একটি (অ্যাডমিন নয়) অ্যাকাউন্ট দিয়ে অ্যাডমিন প্যানেল খোলা যায় না</li>
-              <li data-i18n="setup_chk7">রক্তদানের ইতিহাস যোগ করলে যাচাইয়ের অপেক্ষায় থাকে; অ্যাডমিন যাচাই করলে মোটে যোগ হয়</li>
-              <li data-i18n="setup_chk8">মোবাইলে সব ফর্ম ও তালিকা স্ক্রল ছাড়াই পড়া যায়</li>
-              <li data-i18n="setup_chk9">Apps Script রিলে সেটআপের পর টেস্ট পুশ নিজের ফোনে পৌঁছায়</li>
-            </ul>
-            <p style="margin-top:18px" data-i18n="setup_trouble_p">সমস্যা হলে: ব্রাউজার কনসোলে Firebase-এর ত্রুটি বার্তা দেখুন — সবচেয়ে সাধারণ কারণ হলো Rules Publish না করা, Authentication-এ Email/Password Enable না করা, অথবা কনফিগে ভুল projectId।</p>
           </div>
         </div>
       </section>
@@ -1980,12 +1759,280 @@ function sendTopicPush_(topic, title, message) {
       const body = $('compatBody'); if(!body) return;
       body.innerHTML = BLOOD_GROUPS.map(g => '<tr><td><span class="bloodbadge">' + g + '</span></td><td>' + COMPAT[g].give.join(', ') + '</td><td>' + COMPAT[g].take.join(', ') + '</td></tr>').join('');
     }
+
+    /* Setup-guide body: kept out of the page markup on purpose. It is inserted
+       into the DOM only after an admin login is confirmed, so the guide content
+       (steps, security rules, relay code) is never delivered to non-admins. */
+    const SETUP_GUIDE_HTML = `
+            <h2 data-i18n="setup_steps_h">ধাপে ধাপে প্রজেক্ট তৈরি</h2>
+            <div class="steplist">
+              <div class="st"><p data-i18n="setup_s1"><b>Firebase প্রজেক্ট খুলুন:</b> <a href="https://console.firebase.google.com" target="_blank" rel="noopener">console.firebase.google.com</a>-এ যান → “Create a project” → নাম দিন <b>bloodlink</b> → Google Analytics ছাড়াই চলবে (চাইলে চালু রাখতে পারেন) → Create।</p></div>
+              <div class="st"><p data-i18n="setup_s2"><b>লগইন চালু করুন:</b> বাম মেনুতে Build → Authentication → Get started → Sign-in method থেকে <b>Email/Password</b> এবং <b>Google</b> — দুটোই Enable করে Save করুন।</p></div>
+              <div class="st"><p data-i18n="setup_s3"><b>ডাটাবেজ তৈরি করুন:</b> Build → Firestore Database → Create database → <b>Production mode</b> নির্বাচন করে তৈরি করুন। (নিচের Security Rules বসালেই ডাটাবেজ সুরক্ষিত থাকবে।)</p></div>
+              <div class="st"><p data-i18n="setup_s4"><b>ওয়েব অ্যাপ যোগ করুন:</b> প্রজেক্টের হোমপেজে <b>&lt;/&gt;</b> (Web) আইকনে ক্লিক → অ্যাপের নাম দিন “BloodLink Web” → Register app। স্ক্রিনে <b>firebaseConfig</b> নামে একটি কোড-ব্লক দেখা যাবে — সেটাই এই সাইটের চাবি।</p></div>
+              <div class="st"><p data-i18n="setup_s5"><b>কনফিগ সংযুক্ত করুন:</b> firebaseConfig-এর মানগুলো কপি করে Muse-কে পাঠিয়ে দিন — এই পেজে বসিয়ে আবার তৈরি করে দেওয়া হবে। তৎক্ষণাৎ পরীক্ষা করতে চাইলে নিচের বাক্সে পুরো কনফিগ JSON পেস্ট করে “সংযোগ পরীক্ষা করুন” চাপুন (শুধু এই সেশনের জন্য সংযুক্ত হবে)। <i>দ্রষ্টব্য: ওয়েব কনফিগের apiKey গোপন পাসওয়ার্ড নয় — এটি প্রজেক্টের পরিচয় মাত্র; আসল সুরক্ষা দেয় Firestore Security Rules ও Authentication। তবু এটি শুধু নিজের প্রজেক্টের ক্ষেত্রেই ব্যবহার করুন।</i></p></div>
+              <div class="st"><p data-i18n="setup_s6"><b>Security Rules বসান:</b> Firestore Database → Rules ট্যাবে নিচের সম্পূর্ণ রুলস কপি-পেস্ট করে Publish করুন।</p></div>
+              <div class="st"><p data-i18n="setup_s7"><b>প্রথম অ্যাডমিন তৈরি করুন:</b> এই সাইটের ড্যাশবোর্ড পেজ থেকে নিজের ইমেইল দিয়ে অ্যাকাউন্ট খুলুন → Firebase Console → Firestore-এ <b>users</b> কালেকশনে নিজের ডকুমেন্টটি খুলুন → <b>role</b> ফিল্ডের মান <b>admin</b> করে দিন। এরপর এই সাইটে লগইন করলেই অ্যাডমিন প্যানেল খুলবে।</p></div>
+            </div>
+
+            <form class="formcard" id="cfgForm" style="max-width:none;margin-top:26px">
+              <h3 style="margin-bottom:10px" data-i18n="cfg_h">Firebase কনফিগ দিয়ে সংযোগ পরীক্ষা</h3>
+              <div class="formnote" id="cfgNote" role="alert"></div>
+              <div class="field">
+                <label for="cfgText" data-i18n="cfg_label">firebaseConfig (JSON আকারে পেস্ট করুন)</label>
+                <textarea id="cfgText" spellcheck="false" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","storageBucket":"...","messagingSenderId":"...","appId":"..."}'></textarea>
+                <span class="hint" data-i18n="cfg_hint">এই পরীক্ষামূলক সংযোগ শুধু বর্তমান সেশনে থাকে। স্থায়ীভাবে যুক্ত করতে কনফিগটি Muse-কে পাঠান।</span>
+              </div>
+              <p style="margin:14px 0 0"><button class="btn btn-red small" type="submit" data-i18n="cfg_btn">সংযোগ পরীক্ষা করুন</button></p>
+            </form>
+
+            <div class="codehead"><h3 data-i18n="rules_h">Firestore Security Rules (সম্পূর্ণ)</h3><button class="btn btn-quiet small" type="button" data-copy="rulesCode" data-i18n="copy_btn">কপি করুন</button></div>
+            <pre class="code"><code id="rulesCode">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn() &amp;&amp;
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // The user's own profile; only an admin can change the role
+    match /users/{uid} {
+      allow read: if signedIn() &amp;&amp; (request.auth.uid == uid || isAdmin());
+      allow create: if signedIn() &amp;&amp; request.auth.uid == uid
+        &amp;&amp; request.resource.data.role == 'member';
+      allow update: if isAdmin() || (signedIn() &amp;&amp; request.auth.uid == uid
+        &amp;&amp; request.resource.data.role == resource.data.role);
+      allow delete: if isAdmin();
+    }
+
+    // Donors: approved profiles are public; new registrations are always pending
+    match /donors/{docId} {
+      allow read: if resource.data.status == 'approved' || isAdmin()
+        || (signedIn() &amp;&amp; resource.data.uid == request.auth.uid);
+      allow create: if request.resource.data.status == 'pending';
+      allow update: if isAdmin()
+        || (signedIn() &amp;&amp; resource.data.uid == request.auth.uid
+            &amp;&amp; request.resource.data.status == resource.data.status);
+      allow delete: if isAdmin();
+    }
+
+    // Blood requests: approved requests are public; anyone can mark one fulfilled
+    match /bloodRequests/{docId} {
+      allow read: if resource.data.status in ['approved', 'contacted', 'fulfilled'] || isAdmin();
+      allow create: if request.resource.data.status == 'pending';
+      allow update: if isAdmin()
+        || (request.resource.data.status == 'fulfilled'
+            &amp;&amp; request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']));
+      allow delete: if isAdmin();
+    }
+
+    // Donation history: the owner or an admin only
+    match /donationHistory/{docId} {
+      allow read: if isAdmin() || (signedIn() &amp;&amp; resource.data.uid == request.auth.uid);
+      allow create: if signedIn() &amp;&amp; request.resource.data.uid == request.auth.uid
+        &amp;&amp; request.resource.data.status == 'pending';
+      allow update: if isAdmin();
+      allow delete: if isAdmin() || (signedIn() &amp;&amp; resource.data.uid == request.auth.uid);
+    }
+
+    // Notifications: one's own, or broadcasts sent to everyone (uid == 'all')
+    match /notifications/{docId} {
+      allow read: if isAdmin() || (signedIn()
+        &amp;&amp; (resource.data.uid == request.auth.uid || resource.data.uid == 'all'));
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /campaigns/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /volunteers/{docId} {
+      allow read: if isAdmin();
+      allow create: if request.resource.data.status == 'pending';
+      allow update, delete: if isAdmin();
+    }
+
+    // Contact-page messages: anyone can send one; only an admin can read or manage them
+    match /messages/{docId} {
+      allow read, update, delete: if isAdmin();
+      allow create: if request.resource.data.status == 'new';
+    }
+
+    match /adminSettings/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /activityLogs/{docId} {
+      allow read: if isAdmin();
+      allow create: if isAdmin();
+      allow update, delete: if false;
+    }
+  }
+}</code></pre>
+
+            <h2 style="margin-top:34px" data-i18n="setup_collections_h">ডাটাবেজের গঠন (Firestore Collections)</h2>
+            <div class="tablewrap">
+              <table style="min-width:520px">
+                <thead><tr><th data-i18n="col_th1">Collection</th><th data-i18n="col_th2">প্রধান ফিল্ড</th></tr></thead>
+                <tbody>
+                  <tr><td><b>users</b></td><td>email, role (member/admin), prefs, createdAt</td></tr>
+                  <tr><td><b>donors</b></td><td>name, bloodGroup, phone, showPhone, division, district, upazila, union, lastDonation, totalDonations, availability, status (pending/approved/rejected), uid, email</td></tr>
+                  <tr><td><b>bloodRequests</b></td><td>patient, bloodGroup, bags, hospital, district, upazila, neededAt, emergency, contactName, contactPhone, status (pending/approved/contacted/fulfilled/cancelled/rejected)</td></tr>
+                  <tr><td><b>donationHistory</b></td><td>uid, date, place, org, note, status (pending/verified)</td></tr>
+                  <tr><td><b>notifications</b></td><td data-i18n="setup_col_notifs">uid ('all' = সবার জন্য), type, title, body, link, read, createdAt</td></tr>
+                  <tr><td><b>campaigns</b></td><td>title, date, time, venue, organizer, contact, limit, description, status</td></tr>
+                  <tr><td><b>volunteers</b></td><td>name, phone, email, district, upazila, role, availability, skills, bloodGroup, lastDonation, status</td></tr>
+                  <tr><td><b>messages</b></td><td data-i18n="setup_col_messages">name, contact, message, status (new) — যোগাযোগ পেজ থেকে আসা বার্তা; শুধু অ্যাডমিন দেখতে পান</td></tr>
+                  <tr><td><b>adminSettings</b></td><td data-i18n="setup_col_settings">reminderIntervalDays, push রিলের ঠিকানা (শুধু অ্যাডমিন বদলাতে পারেন)</td></tr>
+                  <tr><td><b>activityLogs</b></td><td data-i18n="setup_col_logs">actor, action, target, createdAt — শুধু অ্যাডমিন দেখতে পান, বদলানো যায় না</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2 style="margin-top:34px" data-i18n="setup_push_h">পুশ নোটিফিকেশন: Apps Script রিলে (পরের ধাপ)</h2>
+            <p data-i18n="setup_push_p">ব্রাউজার বন্ধ থাকলেও পুশ পাঠাতে একটি নিরাপদ ব্যাকএন্ড লাগে। পেইড Cloud Functions ছাড়া ফ্রি উপায় হলো Google Apps Script রিলে: অ্যাডমিন জরুরি অনুরোধ অনুমোদন করলে এই রিলে FCM HTTP v1 API দিয়ে পুশ পাঠায়। সার্ভার-কী বা সার্ভিস অ্যাকাউন্টের গোপন তথ্য কখনো এই ওয়েবসাইটের কোডে রাখা হয় না — রিলে চলে আপনার নিজের Google অ্যাকাউন্টের OAuth দিয়ে। <b>টেস্ট না করে পুশ চালু বলা হবে না</b> — সেটআপ শেষে একটি টেস্ট নোটিফিকেশন পাঠিয়ে যাচাই করতে হবে। ততদিন নোটিফিকেশন ড্যাশবোর্ডের ভেতরেই (in-app) পৌঁছায়।</p>
+            <div class="steplist">
+              <div class="st"><p data-i18n="setup_push_s1"><b>Cloud প্রজেক্ট যুক্ত করুন:</b> Google Cloud Console-এ Firebase প্রজেক্টটিতেই <b>Firebase Cloud Messaging API</b> Enable করুন (সম্পূর্ণ ফ্রি)।</p></div>
+              <div class="st"><p data-i18n="setup_push_s2"><b>স্ক্রিপ্ট তৈরি করুন:</b> <a href="https://script.google.com" target="_blank" rel="noopener">script.google.com</a>-এ নতুন প্রজেক্ট খুলে নিচের কোডটি বসান; PROJECT_ID ও SHARED_SECRET নিজের মতো বদলে দিন। স্ক্রিপ্টটিকে একই Google Cloud প্রজেক্টের সঙ্গে যুক্ত করুন (Project Settings → Google Cloud Platform) যাতে ScriptApp.getOAuthToken() FCM-এর জন্য কাজ করে।</p></div>
+              <div class="st"><p data-i18n="setup_push_s3"><b>Web App হিসেবে Deploy করুন:</b> Deploy → Web app → Execute as: <b>Me</b> → Who has access: <b>Anyone</b> (অ্যাক্সেস SHARED_SECRET দিয়ে সুরক্ষিত থাকবে) → Deploy। প্রাপ্ত Web App URL টি Firestore-এর adminSettings ডকুমেন্টে রাখুন।</p></div>
+              <div class="st"><p data-i18n="setup_push_s4"><b>টেস্ট করুন:</b> নিজের ব্রাউজারে নোটিফিকেশনের অনুমতি দিয়ে একটি টেস্ট জরুরি অনুরোধ অনুমোদন করুন — পুশ এলে তবেই ধাপটি সম্পন্ন।</p></div>
+            </div>
+            <div class="codehead"><h3 data-i18n="script_h">Apps Script রিলে কোড</h3><button class="btn btn-quiet small" type="button" data-copy="scriptCode" data-i18n="copy_btn">কপি করুন</button></div>
+            <pre class="code"><code id="scriptCode">// BloodLink Notification Relay — Google Apps Script
+// FCM HTTP v1 push + optional email for approved emergency requests.
+// Deploy as Web App (Execute as: Me). Access is guarded by SHARED_SECRET.
+
+const PROJECT_ID = 'YOUR_FIREBASE_PROJECT_ID';
+const SHARED_SECRET = 'CHANGE_THIS_TO_A_LONG_RANDOM_SECRET';
+
+function doPost(e) {
+  var body = {};
+  try { body = JSON.parse(e.postData.contents || '{}'); } catch (err) {}
+  if (body.secret !== SHARED_SECRET) {
+    return json_({ ok: false, error: 'unauthorized' });
+  }
+  if (body.type === 'emergency') {
+    sendTopicPush_('emergency', body.title, body.message);
+  }
+  if (body.email) {
+    // MailApp quota on a consumer Gmail account: about 100
+    // recipients/day (quotas can change — check Google's docs).
+    MailApp.sendEmail(body.email, body.title, body.message);
+  }
+  return json_({ ok: true });
+}
+
+function json_(obj) {
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+// Uses the script owner's own OAuth token — no server key
+// or service-account secret is ever placed in website code.
+function sendTopicPush_(topic, title, message) {
+  var url = 'https://fcm.googleapis.com/v1/projects/' +
+    PROJECT_ID + '/messages:send';
+  var payload = {
+    message: {
+      topic: topic,
+      notification: { title: title, body: message },
+      webpush: { fcmOptions: { link: '/#/emergency' } }
+    }
+  };
+  UrlFetchApp.fetch(url, {
+    method: 'post',
+    contentType: 'application/json',
+    headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() },
+    payload: JSON.stringify(payload),
+    muteHttpExceptions: true
+  });
+}</code></pre>
+
+            <h2 style="margin-top:34px" data-i18n="setup_limits_h">ফ্রি সীমা (Spark প্ল্যান)</h2>
+            <div class="tablewrap">
+              <table style="min-width:520px">
+                <thead><tr><th data-i18n="lim_th1">সেবা</th><th data-i18n="lim_th2">ফ্রি সীমা (পরিবর্তনশীল — Firebase-এর দস্তাবেজে যাচাই করুন)</th></tr></thead>
+                <tbody>
+                  <tr><td data-i18n="lim1a">Firestore পড়া (reads)</td><td data-i18n="lim1b">দিনে প্রায় ৫০,০০০</td></tr>
+                  <tr><td data-i18n="lim2a">Firestore লেখা (writes)</td><td data-i18n="lim2b">দিনে প্রায় ২০,০০০</td></tr>
+                  <tr><td data-i18n="lim3a">Firestore সংরক্ষণ</td><td data-i18n="lim3b">প্রায় ১ GiB</td></tr>
+                  <tr><td data-i18n="lim4a">Authentication</td><td data-i18n="lim4b">ইমেইল/Google লগইন ফ্রি; ফোন-OTP-তে সীমা আছে</td></tr>
+                  <tr><td data-i18n="lim5a">FCM পুশ</td><td data-i18n="lim5b">বিনামূল্যে, বার্তার সংখ্যায় চার্জ নেই</td></tr>
+                  <tr><td data-i18n="lim6a">Apps Script MailApp</td><td data-i18n="lim6b">ব্যক্তিগত Gmail-এ দিনে প্রায় ১০০ প্রাপক</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p data-i18n="setup_limits_note">সীমা ছাড়িয়ে গেলে সেদিনের জন্য সংশ্লিষ্ট সেবা থেমে যাবে — কোনো টাকা কাটা হবে না, কারণ Spark প্ল্যানে বিলিং অ্যাকাউন্টই থাকে না। Blaze প্ল্যানে নিজে থেকে আপগ্রেড করা হবে না।</p>
+
+            <h2 style="margin-top:34px" data-i18n="setup_backup_h">ব্যাকআপ ও এক্সপোর্ট</h2>
+            <p data-i18n="setup_backup_p">অ্যাডমিন প্যানেল থেকে রক্তদাতা ও স্বেচ্ছাসেবীদের তালিকা CSV আকারে ডাউনলোড করা যায়। পূর্ণ ডাটাবেজ ব্যাকআপের জন্য Firebase Console → Firestore → Export (শিডিউল করা এক্সপোর্টে Blaze লাগতে পারে; ম্যানুয়াল কপি হিসেবে CSV এক্সপোর্টই ফ্রি পথ)। মাসে অন্তত একবার CSV এক্সপোর্ট সংরক্ষণ করুন।</p>
+
+            <h2 style="margin-top:34px" data-i18n="setup_checklist_h">টেস্টিং চেকলিস্ট</h2>
+            <ul class="checklist">
+              <li data-i18n="setup_chk1">কনফিগ বসানোর পর হোমপেজের উপরে সবুজ “ডাটাবেজ সংযুক্ত” বার্তা আসে</li>
+              <li data-i18n="setup_chk2">রক্তদাতা নিবন্ধন জমা দিলে Firestore-এর donors-এ pending ডকুমেন্ট তৈরি হয়</li>
+              <li data-i18n="setup_chk3">অ্যাডমিন অনুমোদনের আগে প্রোফাইল খোঁজে পাওয়া যায় না; অনুমোদনের পর পাওয়া যায়</li>
+              <li data-i18n="setup_chk4">showPhone সম্মতি ছাড়া ফোন নম্বর কোথাও দেখা যায় না</li>
+              <li data-i18n="setup_chk5">রক্তের অনুরোধ অনুমোদনের পর জরুরি/সক্রিয় তালিকায় আসে; সময় পার হলে সরে যায়</li>
+              <li data-i18n="setup_chk6">দ্বিতীয় একটি (অ্যাডমিন নয়) অ্যাকাউন্ট দিয়ে অ্যাডমিন প্যানেল খোলা যায় না</li>
+              <li data-i18n="setup_chk7">রক্তদানের ইতিহাস যোগ করলে যাচাইয়ের অপেক্ষায় থাকে; অ্যাডমিন যাচাই করলে মোটে যোগ হয়</li>
+              <li data-i18n="setup_chk8">মোবাইলে সব ফর্ম ও তালিকা স্ক্রল ছাড়াই পড়া যায়</li>
+              <li data-i18n="setup_chk9">Apps Script রিলে সেটআপের পর টেস্ট পুশ নিজের ফোনে পৌঁছায়</li>
+            </ul>
+            <p style="margin-top:18px" data-i18n="setup_trouble_p">সমস্যা হলে: ব্রাউজার কনসোলে Firebase-এর ত্রুটি বার্তা দেখুন — সবচেয়ে সাধারণ কারণ হলো Rules Publish না করা, Authentication-এ Email/Password Enable না করা, অথবা কনফিগে ভুল projectId।</p>`;
+    let setupInjected = false;
+    function bindCopyButtons(root){
+      if(!root) return;
+      root.querySelectorAll('[data-copy]').forEach(btn => btn.addEventListener('click', async () => {
+        const el = $(btn.getAttribute('data-copy'));
+        try { await navigator.clipboard.writeText(el.textContent); toast(state.lang === 'en' ? 'Copied.' : 'কপি হয়েছে।'); }
+        catch(e){ toast(state.lang === 'en' ? 'Copy failed - select the text manually.' : 'কপি হয়নি — লেখাটি নিজে সিলেক্ট করে কপি করুন।'); }
+      }));
+    }
+    function onCfgSubmit(e){
+      e.preventDefault(); hideNote('cfgNote');
+      let cfg = null;
+      try { cfg = JSON.parse($('cfgText').value); } catch(err){ showNote('cfgNote','err', (state.lang === 'en' ? 'The JSON is not valid: ' : 'JSON টি সঠিক নয়: ') + err.message); return; }
+      if(!cfg.apiKey || !cfg.projectId){ showNote('cfgNote','err', state.lang === 'en' ? 'The config must include apiKey and projectId.' : 'কনফিগে apiKey ও projectId আবশ্যক।'); return; }
+      if(initFirebase(cfg)){
+        showNote('cfgNote','ok', state.lang === 'en' ? 'Connected successfully! Live data now works for this session. To connect permanently, send the config to Muse.' : 'সংযোগ সফল হয়েছে! এই সেশনে এখন লাইভ ডাটা নিয়ে কাজ করা যাবে। স্থায়ী সংযোগের জন্য কনফিগটি Muse-কে পাঠিয়ে দিন।');
+        renderDynamic();
+      } else {
+        showNote('cfgNote','err', state.lang === 'en' ? 'Connection failed - check the config values and your internet connection.' : 'সংযোগ ব্যর্থ হয়েছে — কনফিগের মান ও ইন্টারনেট সংযোগ যাচাই করুন।');
+      }
+    }
+    function injectSetupContent(){
+      if(setupInjected) return;
+      const content = $('setupContent'); if(!content) return;
+      content.innerHTML = SETUP_GUIDE_HTML;
+      setupInjected = true;
+      const f = $('cfgForm');
+      if(f) f.addEventListener('submit', onCfgSubmit);
+      bindCopyButtons(content);
+      if(state.lang === 'en'){
+        content.querySelectorAll('[data-i18n]').forEach(el => {
+          const v = I18N.en[el.getAttribute('data-i18n')];
+          if(v != null){ if(el.dataset.bn == null) el.dataset.bn = el.innerHTML; el.innerHTML = v; }
+        });
+        content.querySelectorAll('[data-i18n-ph]').forEach(el => {
+          const v = I18N.en[el.getAttribute('data-i18n-ph')];
+          if(v != null){ if(el.dataset.bnPh == null) el.dataset.bnPh = el.getAttribute('placeholder') || ''; el.setAttribute('placeholder', v); }
+        });
+      }
+    }
+
     /* ---------------- setup guide gate (admin only) ---------------- */
     function renderSetupGate(){
       const gate = $('setupGate'), content = $('setupContent');
       if(!gate || !content) return;
       const isAdmin = state.connected && state.user && state.role === 'admin';
       if(isAdmin){
+        injectSetupContent();
         gate.innerHTML = ''; gate.style.display = 'none'; content.style.display = '';
       } else {
         content.style.display = 'none'; gate.style.display = '';
@@ -2584,26 +2631,8 @@ function sendTopicPush_(topic, title, message) {
         }
       });
 
-      /* firebase config test-connect */
-      $('cfgForm').addEventListener('submit', e => {
-        e.preventDefault(); hideNote('cfgNote');
-        let cfg = null;
-        try { cfg = JSON.parse($('cfgText').value); } catch(err){ showNote('cfgNote','err', (state.lang==='en' ? 'The JSON is not valid: ' : 'JSON টি সঠিক নয়: ') + err.message); return; }
-        if(!cfg.apiKey || !cfg.projectId){ showNote('cfgNote','err', state.lang==='en' ? 'The config must include apiKey and projectId.' : 'কনফিগে apiKey ও projectId আবশ্যক।'); return; }
-        if(initFirebase(cfg)){
-          showNote('cfgNote','ok', state.lang==='en' ? 'Connected successfully! Live data now works for this session. To connect permanently, send the config to Muse.' : 'সংযোগ সফল হয়েছে! এই সেশনে এখন লাইভ ডাটা নিয়ে কাজ করা যাবে। স্থায়ী সংযোগের জন্য কনফিগটি Muse-কে পাঠিয়ে দিন।');
-          renderDynamic();
-        } else {
-          showNote('cfgNote','err', state.lang==='en' ? 'Connection failed — check the config values and your internet connection.' : 'সংযোগ ব্যর্থ হয়েছে — কনফিগের মান ও ইন্টারনেট সংযোগ যাচাই করুন।');
-        }
-      });
-
       /* copy buttons */
-      document.querySelectorAll('[data-copy]').forEach(btn => btn.addEventListener('click', async () => {
-        const el = $(btn.getAttribute('data-copy'));
-        try { await navigator.clipboard.writeText(el.textContent); toast(state.lang==='en' ? 'Copied.' : 'কপি হয়েছে।'); }
-        catch(e){ toast(state.lang==='en' ? 'Copy failed — select the text manually.' : 'কপি হয়নি — লেখাটি নিজে সিলেক্ট করে কপি করুন।'); }
-      }));
+      bindCopyButtons(document);
 
       /* tabs */
       document.querySelectorAll('[data-tab]').forEach(btn => btn.addEventListener('click', () => {
