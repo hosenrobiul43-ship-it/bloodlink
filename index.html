@@ -278,7 +278,7 @@
         <div class="wrap">
           <span class="dot" aria-hidden="true"></span>
           <span id="dbstripText">ডাটাবেজ সংযোগ পরীক্ষা করা হচ্ছে…</span>
-          <a href="#/setup" data-i18n="setup_link">সেটআপ গাইড দেখুন</a>
+          <a href="#/setup" id="setupStripLink" style="display:none" data-i18n="setup_link">সেটআপ গাইড দেখুন</a>
         </div>
       </div>
     </header>
@@ -1099,7 +1099,7 @@
       <!-- ================= SETUP GUIDE ================= -->
       <section class="view" id="view-setup">
         <div class="wrap">
-          <div class="pagehead">
+          <div class="pagehead" id="setupHead" style="display:none">
             <h1 data-i18n="setup_h">Firebase সেটআপ গাইড</h1>
             <p data-i18n="setup_p">BloodLink-এর ডাটাবেজ, লগইন ও নোটিফিকেশনের জন্য একটি <b>আলাদা নতুন Firebase প্রজেক্ট</b> দরকার (My Digital Library-এর প্রজেক্টের সঙ্গে মেশানো যাবে না — রক্তদাতাদের ব্যক্তিগত তথ্য আলাদা থাকতে হবে)। সব ধাপ সম্পূর্ণ ফ্রি (Spark প্ল্যান), কোনো কার্ড বা বিলিং লাগবে না।</p>
           </div>
@@ -1132,7 +1132,7 @@
             <a href="#/contact" data-i18n="foot_contact">যোগাযোগ</a>
             <a href="#/privacy" data-i18n="foot_privacy">গোপনীয়তা নীতি</a>
             <a href="#/terms" data-i18n="foot_terms">শর্তাবলী</a>
-            <a href="#/setup" data-i18n="foot_setup">Firebase সেটআপ গাইড</a>
+            <a href="#/setup" id="footSetupLink" style="display:none" data-i18n="foot_setup">Firebase সেটআপ গাইড</a>
           </div>
         </div>
         <div class="fine">
@@ -2031,6 +2031,12 @@ function sendTopicPush_(topic, title, message) {
       const gate = $('setupGate'), content = $('setupContent');
       if(!gate || !content) return;
       const isAdmin = state.connected && state.user && state.role === 'admin';
+      /* Everything setup-related — page heading/intro, banner link, footer link —
+         is visible to admins only; logged-out visitors see just the gate message. */
+      const head = $('setupHead'), stripLink = $('setupStripLink'), footLink = $('footSetupLink');
+      if(head) head.style.display = isAdmin ? '' : 'none';
+      if(stripLink) stripLink.style.display = isAdmin ? '' : 'none';
+      if(footLink) footLink.style.display = isAdmin ? '' : 'none';
       if(isAdmin){
         injectSetupContent();
         gate.innerHTML = ''; gate.style.display = 'none'; content.style.display = '';
