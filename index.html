@@ -201,6 +201,13 @@
       .field .err{font-size:13.5px;color:var(--red);font-weight:600;display:none}
       .field.invalid input,.field.invalid select,.field.invalid textarea{border-color:var(--red)}
       .field.invalid .err{display:block}
+      .pwwrap{position:relative}
+      .pwwrap input{padding-right:50px}
+      .pwbtn{position:absolute;top:50%;right:6px;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0;border:0;border-radius:8px;background:transparent;color:var(--ink-3);cursor:pointer}
+      .pwbtn:hover{color:var(--red);background:var(--red-soft)}
+      .pwbtn .eye-shut{display:none}
+      .pwbtn[aria-pressed="true"] .eye-open{display:none}
+      .pwbtn[aria-pressed="true"] .eye-shut{display:block}
       .checkline{display:flex;gap:11px;align-items:flex-start;padding:13px 14px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;min-height:48px}
       .checkline input{width:21px;height:21px;margin-top:3px;flex:none;accent-color:var(--red)}
       .checkline span{font-size:15.5px}
@@ -857,7 +864,7 @@
                 <div class="formnote" id="loginNote" role="alert"></div>
                 <div class="fgrid" style="grid-template-columns:1fr">
                   <div class="field"><label for="liEmail" data-i18n="li_email">ইমেইল আইডি</label><input id="liEmail" type="email" autocomplete="email" /><span class="err" data-i18n="err_li_email">সঠিক ইমেইল ঠিকানা দিন</span></div>
-                  <div class="field"><label for="liPass" data-i18n="li_pass">পাসওয়ার্ড</label><input id="liPass" type="password" autocomplete="current-password" /><span class="err" data-i18n="err_li_pass">পাসওয়ার্ড দিন</span><span class="hint" data-i18n="li_pass_hint">অ্যাকাউন্ট খোলার সময় এই ওয়েবসাইটের জন্য যে পাসওয়ার্ডটি বানিয়েছিলেন, সেটিই দিন — আপনার ইমেইল/Gmail-এর পাসওয়ার্ড নয়।</span></div>
+                  <div class="field"><label for="liPass" data-i18n="li_pass">পাসওয়ার্ড</label><div class="pwwrap"><input id="liPass" type="password" autocomplete="current-password" /><button type="button" class="pwbtn" data-pwfor="liPass" aria-pressed="false" aria-label="পাসওয়ার্ড দেখান"><svg class="eye-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-shut" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.4 10.4 0 0 1 12 5c6.5 0 10 7 10 7a13.2 13.2 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.5 13.5 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg></button></div><span class="err" data-i18n="err_li_pass">পাসওয়ার্ড দিন</span><span class="hint" data-i18n="li_pass_hint">অ্যাকাউন্ট খোলার সময় এই ওয়েবসাইটের জন্য যে পাসওয়ার্ডটি বানিয়েছিলেন, সেটিই দিন — আপনার ইমেইল/Gmail-এর পাসওয়ার্ড নয়।</span></div>
                 </div>
                 <p style="margin:16px 0 0"><button class="btn btn-red" type="submit" data-i18n="login_btn">লগইন করুন</button></p>
               </form>
@@ -865,9 +872,10 @@
                 <h2 style="font-size:20px;margin-bottom:14px" data-i18n="signup_h">নতুন অ্যাকাউন্ট</h2>
                 <div class="formnote" id="signupNote" role="alert"></div>
                 <div class="fgrid" style="grid-template-columns:1fr">
+                  <div class="field"><label for="suFullName" data-i18n="su_fullname">আপনার পুরো নাম</label><input id="suFullName" type="text" autocomplete="name" /><span class="err" data-i18n="err_su_fullname">আপনার পুরো নামটি লিখুন (কমপক্ষে ৩ অক্ষর)</span></div>
                   <div class="field"><label for="suName" data-i18n="su_name">ইউজারনেম</label><input id="suName" type="text" autocomplete="username" /><span class="err" data-i18n="err_su_name">একটি ইউজারনেম দিন (কমপক্ষে ৩ অক্ষর, স্পেস ছাড়া)</span></div>
                   <div class="field"><label for="suEmail" data-i18n="su_email">ইমেইল আইডি</label><input id="suEmail" type="email" autocomplete="email" /><span class="err" data-i18n="err_su_email">সঠিক ইমেইল ঠিকানা দিন</span></div>
-                  <div class="field"><label for="suPass" data-i18n="su_pass">নতুন পাসওয়ার্ড বানান (কমপক্ষে ৬ অক্ষর)</label><input id="suPass" type="password" autocomplete="new-password" /><span class="err" data-i18n="err_su_pass">কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন</span><span class="hint" data-i18n="su_pass_hint">এই পাসওয়ার্ডটি শুধু এই ওয়েবসাইটের জন্য নতুন করে বানান — আপনার ইমেইল/Gmail-এর পাসওয়ার্ড এখানে দেবেন না। ইমেইলের পাসওয়ার্ড জানা না থাকলেও কোনো সমস্যা নেই; শুধু এই নতুন পাসওয়ার্ডটি মনে রাখলেই হবে।</span></div>
+                  <div class="field"><label for="suPass" data-i18n="su_pass">নতুন পাসওয়ার্ড বানান (কমপক্ষে ৬ অক্ষর)</label><div class="pwwrap"><input id="suPass" type="password" autocomplete="new-password" /><button type="button" class="pwbtn" data-pwfor="suPass" aria-pressed="false" aria-label="পাসওয়ার্ড দেখান"><svg class="eye-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-shut" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.4 10.4 0 0 1 12 5c6.5 0 10 7 10 7a13.2 13.2 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.5 13.5 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg></button></div><span class="err" data-i18n="err_su_pass">কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন</span><span class="hint" data-i18n="su_pass_hint">এই পাসওয়ার্ডটি শুধু এই ওয়েবসাইটের জন্য নতুন করে বানান — আপনার ইমেইল/Gmail-এর পাসওয়ার্ড এখানে দেবেন না। ইমেইলের পাসওয়ার্ড জানা না থাকলেও কোনো সমস্যা নেই; শুধু এই নতুন পাসওয়ার্ডটি মনে রাখলেই হবে।</span></div>
                 </div>
                 <p style="margin:16px 0 0"><button class="btn btn-navy" type="submit" data-i18n="signup_btn">অ্যাকাউন্ট খুলুন</button></p>
                 <p style="color:var(--ink-3);font-size:13.5px;margin:10px 0 0" data-i18n="signup_note">অ্যাকাউন্ট খোলার পর ‘রক্তদাতা হোন’ পেজ থেকে প্রোফাইল তৈরি করুন — একই ইমেইল ব্যবহার করলে প্রোফাইলটি আপনার অ্যাকাউন্টের সঙ্গে যুক্ত হবে।</p>
@@ -1339,9 +1347,9 @@
       v_consent:'I consent to BloodLink using my information for volunteer coordination.',
       vol_btn2:'Submit Registration', err_vname:'Enter your name', err_vphone:'Enter a valid 11-digit mobile number', err_vdist:'Select a district', err_vconsent:'Consent is required',
       dash_h:'My Dashboard', dash_p:'Sign in to view and update your profile, donation history, notifications and preferences.',
-      login_h:'Log in', li_email:'Email ID', li_pass:'Password', login_btn:'Log in',
+      login_h:'Log in', li_email:'Email ID', li_pass:'Password', login_btn:'Log in', pw_show:'Show password', pw_hide:'Hide password',
       li_pass_hint:'Enter the password you created for this website when you signed up — not your email/Gmail password.',
-      signup_h:'Create an account', su_name:'Username', err_su_name:'Choose a username (at least 3 characters, no spaces)', su_email:'Email ID', err_su_email:'Enter a valid email address', su_pass:'Create a new password (at least 6 characters)', err_su_pass:'Enter a password of at least 6 characters', su_pass_hint:'Create this password new, just for this website — do not enter your email/Gmail password here. It does not matter if you don\u2019t know your email password; you only need to remember this new one.', signup_btn:'Create account',
+      signup_h:'Create an account', su_fullname:'Your full name', err_su_fullname:'Enter your full name (at least 3 characters)', su_name:'Username', err_su_name:'Choose a username (at least 3 characters, no spaces)', su_email:'Email ID', err_su_email:'Enter a valid email address', su_pass:'Create a new password (at least 6 characters)', err_su_pass:'Enter a password of at least 6 characters', su_pass_hint:'Create this password new, just for this website — do not enter your email/Gmail password here. It does not matter if you don\u2019t know your email password; you only need to remember this new one.', signup_btn:'Create account',
       signup_note:'After creating an account, build your profile from the \u2018Become a Donor\u2019 page — using the same email links the profile to your account.',
       logged_as:'Signed in as:', logout:'Log out', goto_admin:'Admin panel',
       tab_profile:'Profile', tab_history:'Donation History', tab_notifs:'Notifications', tab_prefs:'Preferences',
@@ -1537,6 +1545,10 @@
         });
       });
       renderAuthNav();
+      document.querySelectorAll('.pwbtn').forEach(btn => {
+        const shown = btn.getAttribute('aria-pressed') === 'true';
+        btn.setAttribute('aria-label', state.lang === 'en' ? (shown ? 'Hide password' : 'Show password') : (shown ? 'পাসওয়ার্ড লুকান' : 'পাসওয়ার্ড দেখান'));
+      });
       renderDynamic();
     }
 
@@ -2655,7 +2667,9 @@ function sendTopicPush_(topic, title, message) {
       $('signupForm').addEventListener('submit', async e => {
         e.preventDefault(); hideNote('signupNote');
         const uname = $('suName').value.trim();
+        const fullName = $('suFullName').value.trim();
         let ok = true;
+        ok = setInvalid($('suFullName'), fullName.length < 3) && ok;
         ok = setInvalid($('suName'), !/^\S{3,30}$/.test(uname)) && ok;
         ok = setInvalid($('suEmail'), !EMAIL_RE.test($('suEmail').value.trim())) && ok;
         ok = setInvalid($('suPass'), $('suPass').value.length < 6) && ok;
@@ -2664,11 +2678,24 @@ function sendTopicPush_(topic, title, message) {
         try {
           const cred = await state.auth.createUserWithEmailAndPassword($('suEmail').value.trim(), $('suPass').value);
           try { await cred.user.updateProfile({ displayName: uname }); } catch(e){ /* username is also saved in the user record below */ }
-          await state.db.collection('users').doc(cred.user.uid).set({ email: cred.user.email, username: uname, role: 'member', createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+          await state.db.collection('users').doc(cred.user.uid).set({ email: cred.user.email, name: fullName, username: uname, role: 'member', createdAt: firebase.firestore.FieldValue.serverTimestamp() });
           showNote('signupNote','ok', state.lang==='en' ? 'Account created. You are now signed in.' : 'অ্যাকাউন্ট তৈরি হয়েছে। আপনি এখন লগইন অবস্থায় আছেন।');
         } catch(err){ showNote('signupNote','err', fbError(err)); }
       });
       $('logoutBtn').addEventListener('click', () => { if(state.auth) state.auth.signOut(); });
+
+      /* show / hide password buttons */
+      document.querySelectorAll('.pwbtn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const input = $(btn.getAttribute('data-pwfor'));
+          if(!input) return;
+          const show = input.type === 'password';
+          input.type = show ? 'text' : 'password';
+          btn.setAttribute('aria-pressed', show ? 'true' : 'false');
+          btn.setAttribute('aria-label', state.lang === 'en' ? (show ? 'Hide password' : 'Show password') : (show ? 'পাসওয়ার্ড লুকান' : 'পাসওয়ার্ড দেখান'));
+          input.focus();
+        });
+      });
 
       /* history */
       $('histForm').addEventListener('submit', async e => {
