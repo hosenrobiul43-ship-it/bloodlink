@@ -87,7 +87,9 @@
       .dbstrip .wrap{display:flex;gap:10px;align-items:center;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
       .dbstrip .dot{width:10px;height:10px;border-radius:50%;background:var(--amber);flex:none}
       .dbstrip.ok{background:var(--green-soft)} .dbstrip.ok .dot{background:var(--green)}
+      .dbstrip.bad{background:var(--red-soft)} .dbstrip.bad .dot{background:var(--red)}
       .dbstrip a{font-weight:700}
+      .dbstrip .dbretry{flex:none}
 
       /* ---------- login / follow / share ---------- */
       .topauth{flex:none;text-decoration:none}
@@ -1222,6 +1224,9 @@
        ওয়েব কনফিগ বসালেই পুরো অ্যাপ লাইভ ডাটা নিয়ে কাজ করবে।
        কনফিগ ফাঁকা থাকলে অ্যাপটি ‘সেটআপ বাকি’ অবস্থায় থাকে —
        কোনো ভুয়া সফল বার্তা বা সাজানো পরিসংখ্যান দেখানো হয় না।
+       সংযোগ শুধু সার্ভার থেকে আসল উত্তর এলেই ‘সংযুক্ত’ ধরা হয়;
+       যেসব ভিউ/প্রিভিউ Firebase ডোমেইন ব্লক করে, সেখানে আলাদা
+       ‘blocked’ অবস্থা দেখানো হয় — সেটআপ বাকি বলে ভুল বোঝানো হয় না।
        ============================================================ */
     const firebaseConfig = {
       apiKey: "AIzaSyDh0lESaD_gQco0whZ0ZGT7KDa6wKBAYYg",
@@ -1493,7 +1498,7 @@
     } };
 
     const state = {
-      lang: 'bn', connected: false, db: null, auth: null, messaging: null,
+      lang: 'bn', connected: false, connState: 'checking', db: null, auth: null, messaging: null,
       user: null, role: 'member', profile: null,
       donors: [], requests: [], campaigns: [], volunteers: [],
       pendingDonors: [], pendingRequests: [], allDonors: [],
@@ -1661,7 +1666,18 @@
     const PHONE_RE = /^01[3-9]\d{8}$/;
     const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     function notConnectedMsg(){
-      return state.lang === 'en'
+      const en = state.lang === 'en';
+      if(state.connState === 'blocked'){
+        return en
+          ? 'The database cannot be reached from this view (in-app previews block the Firebase connection), so this could not be saved. Nothing was submitted. Please use the live site instead: ' + SITE_URL
+          : 'এই ভিউ থেকে ডাটাবেজে পৌঁছানো যাচ্ছে না (অ্যাপের প্রিভিউতে Firebase সংযোগ ব্লক থাকে), তাই এটি সংরক্ষণ করা যায়নি। কিছুই জমা হয়নি। আসল সাইট থেকে চেষ্টা করুন: ' + SITE_URL;
+      }
+      if(state.connState === 'checking'){
+        return en
+          ? 'The database connection is still being checked — please wait a moment and try again. Nothing was submitted.'
+          : 'ডাটাবেজ সংযোগ এখনো পরীক্ষা করা হচ্ছে — একটু অপেক্ষা করে আবার চেষ্টা করুন। কিছুই জমা হয়নি।';
+      }
+      return en
         ? 'The database is not connected yet, so this could not be saved. Nothing was submitted. Please ask the admin to complete the Firebase setup (see the setup guide).'
         : 'ডাটাবেজ এখনো সংযুক্ত হয়নি, তাই এটি সংরক্ষণ করা যায়নি। কিছুই জমা হয়নি। অ্যাডমিনকে Firebase সেটআপ সম্পূর্ণ করতে বলুন (সেটআপ গাইড দেখুন)।';
     }
@@ -1773,6 +1789,16 @@
       return '<div class="empty"><b>' + esc(state.lang === 'en' ? en : bn) + '</b></div>';
     }
     function notConnectedBox(){
+      const en = state.lang === 'en';
+      if(state.connState === 'blocked'){
+        return '<div class="empty"><b>' + (en
+          ? 'The database cannot be reached from this view — in-app previews block the Firebase connection. Setup is complete; real data loads on the live site.'
+          : 'এই ভিউ থেকে ডাটাবেজে পৌঁছানো যাচ্ছে না — অ্যাপের প্রিভিউতে Firebase সংযোগ ব্লক থাকে। সেটআপ সম্পূর্ণ আছে; আসল সাইটে আসল তথ্য ঠিকভাবে লোড হয়।')
+          + '</b><p style="margin:12px 0 0"><a class="btn btn-red small" href="' + SITE_URL + '" target="_blank" rel="noopener">' + (en ? 'Open the live site ↗' : 'আসল সাইট খুলুন ↗') + '</a></p></div>';
+      }
+      if(state.connState === 'checking'){
+        return emptyBox('ডাটাবেজে সংযোগ করা হচ্ছে… একটু অপেক্ষা করুন।', 'Connecting to the database… please wait a moment.');
+      }
       return emptyBox('ডাটাবেজ এখনো সংযুক্ত হয়নি। Firebase সেটআপ সম্পূর্ণ হলে এখানে আসল তথ্য দেখা যাবে।', 'The database is not connected yet. Real data will appear here once the Firebase setup is complete.');
     }
     function donorCard(d){
@@ -2151,7 +2177,7 @@ function sendTopicPush_(topic, title, message) {
       try { cfg = JSON.parse($('cfgText').value); } catch(err){ showNote('cfgNote','err', (state.lang === 'en' ? 'The JSON is not valid: ' : 'JSON টি সঠিক নয়: ') + err.message); return; }
       if(!cfg.apiKey || !cfg.projectId){ showNote('cfgNote','err', state.lang === 'en' ? 'The config must include apiKey and projectId.' : 'কনফিগে apiKey ও projectId আবশ্যক।'); return; }
       if(initFirebase(cfg)){
-        showNote('cfgNote','ok', state.lang === 'en' ? 'Connected successfully! Live data now works for this session. To connect permanently, send the config to Muse.' : 'সংযোগ সফল হয়েছে! এই সেশনে এখন লাইভ ডাটা নিয়ে কাজ করা যাবে। স্থায়ী সংযোগের জন্য কনফিগটি Muse-কে পাঠিয়ে দিন।');
+        showNote('cfgNote','ok', state.lang === 'en' ? 'Config accepted — the connection is now being verified. When the banner at the top turns green (“Database connected”), live data works for this session. To connect permanently, send the config to Muse.' : 'কনফিগ গৃহীত হয়েছে — এখন সংযোগ যাচাই করা হচ্ছে। উপরের ব্যানার সবুজ হয়ে “ডাটাবেজ সংযুক্ত আছে” দেখালে এই সেশনে লাইভ ডাটা নিয়ে কাজ করা যাবে। স্থায়ী সংযোগের জন্য কনফিগটি Muse-কে পাঠিয়ে দিন।');
         renderDynamic();
       } else {
         showNote('cfgNote','err', state.lang === 'en' ? 'Connection failed - check the config values and your internet connection.' : 'সংযোগ ব্যর্থ হয়েছে — কনফিগের মান ও ইন্টারনেট সংযোগ যাচাই করুন।');
@@ -2418,48 +2444,135 @@ function sendTopicPush_(topic, title, message) {
       setTimeout(() => URL.revokeObjectURL(a.href), 2000);
     }
 
-    /* ---------------- Firebase layer ---------------- */
+    /* ---------------- Firebase layer ----------------
+       সংযোগের অবস্থা (state.connState):
+       - 'checking'    : SDK লোড / আসল সংযোগ যাচাই চলছে
+       - 'connected'   : Firestore থেকে সত্যিকারের উত্তর এসেছে (শুধু তখনই সবুজ ব্যানার)
+       - 'blocked'     : কনফিগ ঠিক আছে, কিন্তু এই ভিউ/পরিবেশ থেকে Firebase-এ
+                         পৌঁছানো যাচ্ছে না (যেমন Muse অ্যাপের প্রিভিউ Firebase
+                         ডোমেইন ব্লক করে) — সেটআপ বাকি নয়, আসল সাইটে সব চলে
+       - 'unconfigured': কনফিগই বসানো হয়নি — সত্যিকারের ‘সেটআপ বাকি’ অবস্থা */
     function setStrip(){
       const strip = $('dbstrip'), txt = $('dbstripText');
-      if(state.connected){
+      const en = state.lang === 'en';
+      strip.classList.remove('ok', 'bad');
+      let html = '';
+      if(state.connState === 'connected'){
         strip.classList.add('ok');
-        txt.textContent = state.lang === 'en' ? 'Database connected — all information on this page is live.' : 'ডাটাবেজ সংযুক্ত আছে — এই পেজের সব তথ্য লাইভ ডাটাবেজ থেকে আসছে।';
+        html = en ? 'Database connected — all information on this page is live.' : 'ডাটাবেজ সংযুক্ত আছে — এই পেজের সব তথ্য লাইভ ডাটাবেজ থেকে আসছে।';
+      } else if(state.connState === 'blocked'){
+        strip.classList.add('bad');
+        html = (en
+          ? 'Setup is complete, but the database cannot be reached from this view — in-app previews block the Firebase connection, so no data can be loaded or saved here. Everything works on the live site: '
+          : 'সেটআপ সম্পূর্ণ আছে, কিন্তু এই ভিউ থেকে ডাটাবেজে পৌঁছানো যাচ্ছে না — অ্যাপের ভেতরের প্রিভিউতে Firebase সংযোগ ব্লক থাকে, তাই এখানে তথ্য লোড বা সংরক্ষণ করা যাচ্ছে না। আসল সাইটে সবকিছু ঠিকভাবে কাজ করে: ')
+          + '<a href="' + SITE_URL + '" target="_blank" rel="noopener">' + (en ? 'Open the live site ↗' : 'আসল সাইট খুলুন ↗') + '</a>'
+          + ' <button type="button" class="btn btn-red small dbretry" id="dbRetry">' + (en ? 'Retry' : 'আবার চেষ্টা করুন') + '</button>';
+      } else if(state.connState === 'unconfigured'){
+        html = en ? 'Setup pending: the Firebase database is not connected yet, so no data can be saved or shown. No statistics are invented in this state.' : 'সেটআপ বাকি: Firebase ডাটাবেজ এখনো সংযুক্ত হয়নি, তাই কোনো তথ্য সংরক্ষণ বা দেখানো যাচ্ছে না। এই অবস্থায় কোনো সাজানো পরিসংখ্যান দেখানো হয় না।';
       } else {
-        strip.classList.remove('ok');
-        txt.textContent = state.lang === 'en' ? 'Setup pending: the Firebase database is not connected yet, so no data can be saved or shown. No statistics are invented in this state.' : 'সেটআপ বাকি: Firebase ডাটাবেজ এখনো সংযুক্ত হয়নি, তাই কোনো তথ্য সংরক্ষণ বা দেখানো যাচ্ছে না। এই অবস্থায় কোনো সাজানো পরিসংখ্যান দেখানো হয় না।';
+        html = en ? 'Checking the database connection…' : 'ডাটাবেজ সংযোগ পরীক্ষা করা হচ্ছে…';
       }
+      txt.innerHTML = html;
+      const rb = $('dbRetry');
+      if(rb) rb.addEventListener('click', () => { state.connState = 'checking'; setStrip(); bootFirebase(); });
+    }
+    function markConnected(){
+      if(state.connected) return;
+      state.connected = true;
+      state.connState = 'connected';
+      if(state._probeTimer){ clearTimeout(state._probeTimer); state._probeTimer = null; }
+      setStrip();
+      renderDynamic();
+    }
+    function markBlocked(){
+      if(state.connected) return;
+      state.connState = 'blocked';
+      if(state._probeTimer){ clearTimeout(state._probeTimer); state._probeTimer = null; }
+      setStrip();
+      renderDynamic();
+    }
+    /* আসল সংযোগ যাচাই: শুধু SDK লোড হলেই ‘সংযুক্ত’ ধরা হয় না — সার্ভার থেকে
+       সত্যিকারের পড়ার উত্তর (বা প্রথম সফল স্ন্যাপশট) এলেই connected হয়।
+       ১২ সেকেন্ডে কোনো উত্তর না এলে এই পরিবেশ থেকে সংযোগ ব্লক ধরা হয়। */
+    function startProbe(){
+      if(state._probeTimer) clearTimeout(state._probeTimer);
+      state._probeTimer = setTimeout(() => { if(!state.connected) markBlocked(); }, 12000);
+      try {
+        state.db.collection('donors').where('status', '==', 'approved').limit(1).get({ source: 'server' })
+          .then(() => markConnected())
+          .catch(err => { if(err && err.code === 'permission-denied') markBlocked(); });
+      } catch(e){ /* স্ন্যাপশট / টাইমার সিদ্ধান্ত নেবে */ }
     }
     function initFirebase(cfg){
       if(typeof firebase === 'undefined') return false;
       try {
+        if(state.db && state.auth){
+          state.connState = state.connected ? 'connected' : 'checking';
+          setStrip();
+          if(!state.connected) startProbe();
+          return true;
+        }
         if(!firebase.apps.length) firebase.initializeApp(cfg);
         state.db = firebase.firestore();
         state.auth = firebase.auth();
         /* Push (FCM) is not enabled yet — the messaging SDK is not loaded.
            state.messaging stays null, so requestPushToken() is a no-op and
            notifications remain in-app until the Apps Script relay is set up. */
-        state.connected = true;
+        state.connState = 'checking';
         setStrip();
         subscribePublic();
         state.auth.onAuthStateChanged(onAuth);
+        startProbe();
         return true;
       } catch(e){
         console.error(e);
-        state.connected = false; setStrip();
+        state.connected = false; state.connState = 'blocked'; setStrip();
         return false;
       }
+    }
+    /* gstatic থেকে SDK লোড না হলে (ব্লক/ব্যর্থ) বিকল্প CDN থেকে চেষ্টা করা হয়। */
+    function loadScriptOnce(src, timeoutMs){
+      return new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        const timer = setTimeout(() => reject(new Error('timeout: ' + src)), timeoutMs || 9000);
+        s.src = src;
+        s.onload = () => { clearTimeout(timer); resolve(); };
+        s.onerror = () => { clearTimeout(timer); reject(new Error('load failed: ' + src)); };
+        document.head.appendChild(s);
+      });
+    }
+    async function ensureFirebaseSdk(){
+      if(typeof firebase !== 'undefined') return true;
+      const files = ['firebase-app-compat.min.js', 'firebase-auth-compat.min.js', 'firebase-firestore-compat.min.js'];
+      const base = 'https://cdnjs.cloudflare.com/ajax/libs/firebase/10.12.5/';
+      try {
+        for(const f of files) await loadScriptOnce(base + f, 9000);
+      } catch(e){ /* SDK পাওয়া যায়নি — blocked অবস্থা দেখানো হবে */ }
+      return typeof firebase !== 'undefined';
+    }
+    async function bootFirebase(){
+      if(!(firebaseConfig.apiKey && firebaseConfig.projectId)){
+        state.connState = 'unconfigured'; setStrip(); return;
+      }
+      if(!state.connected){ state.connState = 'checking'; setStrip(); }
+      const sdkOk = await ensureFirebaseSdk();
+      if(!sdkOk){ markBlocked(); return; }
+      initFirebase(firebaseConfig);
     }
     function subscribePublic(){
       const db = state.db;
       db.collection('donors').where('status','==','approved').onSnapshot(s => {
+        markConnected();
         state.donors = s.docs.map(d => Object.assign({ id: d.id }, d.data())).filter(d => d.active !== false);
         renderDynamic();
       }, err => console.warn('donors', err.message));
       db.collection('bloodRequests').where('status','in',['approved','contacted','fulfilled']).onSnapshot(s => {
+        markConnected();
         state.requests = s.docs.map(d => Object.assign({ id: d.id }, d.data()));
         renderDynamic();
       }, err => console.warn('requests', err.message));
       db.collection('campaigns').orderBy('date','asc').onSnapshot(s => {
+        markConnected();
         state.campaigns = s.docs.map(d => Object.assign({ id: d.id }, d.data()));
         renderDynamic();
       }, err => console.warn('campaigns', err.message));
@@ -2850,7 +2963,7 @@ function sendTopicPush_(topic, title, message) {
     renderRoute();
     applyLang();
     setStrip();
-    if(firebaseConfig.apiKey && firebaseConfig.projectId){ initFirebase(firebaseConfig); }
+    bootFirebase();
     </script>
   </body>
 </html>
