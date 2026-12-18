@@ -191,7 +191,7 @@ function tryInvite(){
 }
 async function onInvite(m){
   if(state!=="waiting"||m.pool!==pool||blocked.has(m.from))return;
-  if(inviteTo&&inviteTo!==m.from&&m.from>myId)return; /* tie-break: smaller id wins */
+  if(inviteTo&&m.from>myId)return; /* tie-break: smaller id initiates, larger accepts */
   inviteTo=m.from;clearTimeout(inviteTimer);
   const pubJwk=await makeKeys();await deriveKey(m.pub);
   sendTo(m.from,{t:"accept",label:myLabel,pub:pubJwk});
@@ -240,7 +240,7 @@ async function sendMessage(){
   const inp=$("#msgInput");let text=inp.value.trim();if(!text||state!=="chatting")return;
   text=filterText(text);inp.value="";inp.style.height="auto";
   addBubble(text,true);
-  try{const e=await encMsg(text);sendTo(partnerId,{t:"msg",iv:e.iv,ct:e.ct})}catch(err){}
+  try{const e=await encMsg(text);sendTo(partnerId,{t:"msg",iv:e.iv,ct:e.ct})}catch(err){console.error("enc",err)}
 }
 async function onMessage(topicName,payload){
   const raw=payload.toString();
@@ -261,7 +261,7 @@ async function onMessage(topicName,payload){
     if(m.t==="accept")return onAccept(m);
     if(m.from!==partnerId)return;
     lastSeen=Date.now();
-    if(m.t==="msg"&&state==="chatting"){try{addBubble(filterText(await decMsg(m.iv,m.ct)),false)}catch(e){}}
+    if(m.t==="msg"&&state==="chatting"){try{addBubble(filterText(await decMsg(m.iv,m.ct)),false)}catch(e){console.error("dec",e)}}
     else if(m.t==="typing"&&state==="chatting"){$("#typing").style.display="block";scrollMsgs();
       clearTimeout(typingTimer);typingTimer=setTimeout(()=>$("#typing").style.display="none",2500)}
     else if(m.t==="bye")partnerGone();
