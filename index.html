@@ -379,6 +379,16 @@
       .bottomnav a{color:#ffd9d9}
       .bottomnav a[aria-current="page"]{background:#fff;color:#B71C1C}
       @media(max-width:480px){.hero{position:relative}.hero .wrap{grid-template-columns:1fr;padding:24px 14px 4px}.hero-drop{position:absolute;right:14px;top:86px;opacity:.9}.hero h1{font-size:26px}.hero p.lede{font-size:15px}.hero .cta-row .btn{font-size:14px;padding:11px 4px}}
+    
+      .easy-auth{max-width:560px;margin:0 auto}
+      .googlebtn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#222;border:1.5px solid #d9dee6;border-radius:999px;padding:14px 18px;font-weight:800;font-size:16px;cursor:pointer}
+      .orline{display:flex;align-items:center;gap:12px;color:var(--ink-3);margin:16px 0;font-size:13px}
+      .orline:before,.orline:after{content:"";flex:1;height:1px;background:var(--line)}
+      .guest-note{background:#fff1f2;border:1px solid #fecdd3;border-radius:16px;padding:16px;margin:0 auto 18px;max-width:560px;text-align:center}
+      .optional-field{display:none!important}
+      form.show-optional .optional-field{display:block!important}
+      .more-toggle{background:none;border:0;color:var(--red,#c62828);font-weight:800;cursor:pointer;padding:10px 0;font-size:15px}
+      details.pass-login{margin-top:16px} details.pass-login summary{cursor:pointer;font-weight:700;color:var(--ink-3)}
     </style>
   </head>
   <body>
@@ -522,7 +532,7 @@
         <div class="wrap">
           <div class="pagehead">
             <h1 data-i18n="reg_h">রক্তদাতা হিসেবে নিবন্ধন</h1>
-            <p data-i18n="reg_p">নিবন্ধনের পর অ্যাডমিন যাচাই করে অনুমোদন দিলে আপনার প্রোফাইল রক্তদাতা তালিকায় প্রকাশিত হবে। ফোন নম্বর প্রকাশ করবেন কি না, তা সম্পূর্ণ আপনার সিদ্ধান্ত।</p>
+            <p data-i18n="reg_p">লগইন বা অ্যাকাউন্ট ছাড়াই নিবন্ধন করুন — শুধু নাম, মোবাইল, রক্তের গ্রুপ আর ইউনিয়ন দিন। অ্যাডমিন যাচাই করে অনুমোদন দিলে প্রোফাইল প্রকাশিত হবে। ফোন নম্বর প্রকাশ করবেন কি না, তা আপনার সিদ্ধান্ত।</p>
           </div>
           <div style="padding-bottom:50px">
             <form class="formcard" id="regForm" novalidate>
@@ -544,22 +554,22 @@
                   <span class="hint" data-i18n="r_phone_hint">১১ ডিজিটের বাংলাদেশি নম্বর</span>
                   <span class="err" data-i18n="err_phone">সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (01 দিয়ে শুরু)</span>
                 </div>
-                <div class="field">
+                <div class="field optional-field">
                   <label for="rEmail"><span data-i18n="r_email">ইমেইল (ঐচ্ছিক)</span></label>
                   <input id="rEmail" type="email" autocomplete="email" placeholder="name@example.com" />
                   <span class="err" data-i18n="err_email">সঠিক ইমেইল ঠিকানা দিন</span>
                 </div>
-                <div class="field">
+                <div class="field optional-field">
                   <label for="rDivision"><span data-i18n="r_division">বিভাগ</span> <span class="req">*</span></label>
                   <select id="rDivision"><option value="" data-i18n="sel_choose2">— নির্বাচন করুন —</option></select>
                   <span class="err" data-i18n="err_div">বিভাগ নির্বাচন করুন</span>
                 </div>
-                <div class="field">
+                <div class="field optional-field">
                   <label for="rDistrict"><span data-i18n="r_district">জেলা</span> <span class="req">*</span></label>
                   <select id="rDistrict"><option value="" data-i18n="sel_div_first">আগে বিভাগ নির্বাচন করুন</option></select>
                   <span class="err" data-i18n="err_dist">জেলা নির্বাচন করুন</span>
                 </div>
-                <div class="field">
+                <div class="field optional-field">
                   <label for="rUpazila"><span data-i18n="r_upazila">উপজেলা</span> <span class="req">*</span></label>
                   <select id="rUpazila"><option value="" data-i18n="sel_dist_first">আগে জেলা নির্বাচন করুন</option></select>
                   <span class="err" data-i18n="err_upa">উপজেলা নির্বাচন করুন</span>
@@ -568,20 +578,20 @@
                   <label for="rUnion"><span data-i18n="r_union">ইউনিয়ন / এলাকা</span></label>
                   <select id="rUnion"><option value="" data-i18n="sel_upa_first">আগে উপজেলা নির্বাচন করুন</option></select>
                 </div>
-                <div class="field">
+                <div class="field optional-field">
                   <label for="rVillage" data-i18n="r_village">গ্রাম / মহল্লা (ঐচ্ছিক)</label>
                   <input id="rVillage" type="text" />
                   <span class="hint" data-i18n="r_village_hint">শুধু এলাকার নাম — সঠিক বাড়ির ঠিকানা দেবেন না</span>
                 </div>
-                <div class="field">
+                <div class="field optional-field">
                   <label for="rLast" data-i18n="r_last">শেষ রক্তদানের তারিখ (ঐচ্ছিক)</label>
                   <input id="rLast" type="date" />
                 </div>
-                <div class="field">
+                <div class="field optional-field">
                   <label for="rCount" data-i18n="r_count">এ পর্যন্ত মোট রক্তদান (ঐচ্ছিক)</label>
                   <input id="rCount" type="number" min="0" max="200" placeholder="0" />
                 </div>
-                <div class="field">
+                <div class="field optional-field">
                   <label for="rAvail"><span data-i18n="r_avail">বর্তমান অবস্থা</span> <span class="req">*</span></label>
                   <select id="rAvail">
                     <option value="available" data-i18n="avail_available">রক্ত দিতে প্রস্তুত</option>
@@ -589,7 +599,7 @@
                     <option value="recent" data-i18n="avail_recent">সম্প্রতি রক্ত দিয়েছি</option>
                   </select>
                 </div>
-                <div class="field">
+                <div class="field optional-field">
                   <label for="rContact" data-i18n="r_contact">যোগাযোগের পছন্দের মাধ্যম</label>
                   <select id="rContact">
                     <option value="call" data-i18n="contact_call">ফোন কল</option>
@@ -600,7 +610,7 @@
                 <div class="field full">
                   <label class="checkline"><input type="checkbox" id="rShowPhone" /><span data-i18n="r_showphone">আমার ফোন নম্বর প্রকাশের সম্মতি দিচ্ছি, যাতে রোগীর পরিবার সরাসরি যোগাযোগ করতে পারে। (না দিলে নম্বর গোপন থাকবে; BloodLink টিম প্রয়োজনে মধ্যস্থতা করবে।)</span></label>
                 </div>
-                <div class="field full">
+                <div class="field full optional-field">
                   <label class="checkline"><input type="checkbox" id="rNotify" checked /><span data-i18n="r_notify">আমার এলাকায় রক্তের অনুরোধ এলে নোটিফিকেশন পেতে চাই।</span></label>
                 </div>
                 <div class="field full">
@@ -608,7 +618,7 @@
                   <span class="err" data-i18n="err_consent">নিবন্ধনের জন্য সম্মতি আবশ্যক</span>
                 </div>
               </div>
-              <p style="margin:20px 0 0"><button class="btn btn-red" type="submit" data-i18n="reg_btn">নিবন্ধন জমা দিন</button></p>
+              <button type="button" class="more-toggle" data-more="regForm">আরও তথ্য যোগ করুন (ঐচ্ছিক) ▾</button><p style="margin:8px 0 0"><button class="btn btn-red" type="submit" data-i18n="reg_btn">নিবন্ধন জমা দিন</button></p>
               <p class="hint" style="color:var(--ink-3);font-size:13.5px;margin:12px 0 0" data-i18n="reg_note">জমা দেওয়ার পর প্রোফাইলটি ‘অনুমোদনের অপেক্ষায়’ থাকবে। অ্যাডমিন অনুমোদন ছাড়া কোনো তথ্য প্রকাশিত হবে না।</p>
             </form>
           </div>
@@ -620,7 +630,7 @@
         <div class="wrap">
           <div class="pagehead">
             <h1 data-i18n="req_h">রক্তের অনুরোধ করুন</h1>
-            <p data-i18n="req_p">রোগীর জন্য রক্তের অনুরোধ জমা দিন। অ্যাডমিন যাচাই করে অনুমোদন দিলে অনুরোধটি প্রকাশিত হবে এবং সংশ্লিষ্ট রক্তদাতাদের জানানো হবে। যাচাই ছাড়া কেউ জরুরি অ্যালার্ট পাঠাতে পারে না।</p>
+            <p data-i18n="req_p">লগইন ছাড়াই রক্তের আবেদন করুন। অ্যাডমিন যাচাই করে অনুমোদন দিলে অনুরোধটি প্রকাশিত হবে।</p>
           </div>
           <div style="padding-bottom:50px">
             <form class="formcard" id="reqForm" novalidate>
@@ -651,7 +661,7 @@
                   <input id="qHospital" type="text" />
                   <span class="err" data-i18n="err_hospital">হাসপাতালের নাম লিখুন</span>
                 </div>
-                <div class="field">
+                <div class="field optional-field">
                   <label for="qHospLoc" data-i18n="q_hosploc">হাসপাতালের অবস্থান</label>
                   <input id="qHospLoc" type="text" />
                 </div>
@@ -660,7 +670,7 @@
                   <select id="qDistrict"><option value="" data-i18n="sel_choose4">— নির্বাচন করুন —</option></select>
                   <span class="err" data-i18n="err_dist2">জেলা নির্বাচন করুন</span>
                 </div>
-                <div class="field">
+                <div class="field optional-field">
                   <label for="qUpazila" data-i18n="q_upazila">উপজেলা</label>
                   <input id="qUpazila" type="text" />
                 </div>
@@ -674,7 +684,7 @@
                   <input id="qPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX" />
                   <span class="err" data-i18n="err_phone2">সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (01 দিয়ে শুরু)</span>
                 </div>
-                <div class="field">
+                <div class="field optional-field">
                   <label for="qLevel" data-i18n="q_level">জরুরি মাত্রা (Emergency Level)</label>
                   <select id="qLevel">
                     <option value="normal" data-i18n="q_level_o1">সাধারণ — Normal</option>
@@ -683,7 +693,7 @@
                   </select>
                   <span class="hint" data-i18n="q_level_hint">অতি জরুরি নির্বাচন করলে অনুরোধটি জরুরি তালিকায় যাবে (অ্যাডমিন যাচাইয়ের পর)।</span>
                 </div>
-                <div class="field">
+                <div class="field optional-field">
                   <label for="qStatusInfo" data-i18n="q_statusinfo">অনুরোধের অবস্থা</label>
                   <input id="qStatusInfo" type="text" value="Pending → Approved → Donor Found → Completed" disabled />
                   <span class="hint" data-i18n="q_status_hint">জমার পর অবস্থা: Pending (অনুমোদনের অপেক্ষায়)। অ্যাডমিন বদলালে ড্যাশবোর্ডে আপডেট দেখা যাবে।</span>
@@ -692,7 +702,7 @@
                   <label for="qNote" data-i18n="q_note">অতিরিক্ত তথ্য (ঐচ্ছিক)</label>
                   <textarea id="qNote" placeholder="রোগীর অবস্থা, ওয়ার্ড/বেড নম্বর ইত্যাদি" data-i18n-ph="ph_qnote"></textarea>
                 </div>
-                <div class="field full">
+                <div class="field full optional-field">
                   <label class="checkline"><input type="checkbox" id="qEmergency" /><span data-i18n="q_emergency">এটি জরুরি (জীবন-ঝুঁকি) — অ্যাডমিন যাচাইয়ের পর জরুরি তালিকায় প্রকাশিত হবে।</span></label>
                 </div>
                 <div class="field full">
@@ -700,7 +710,7 @@
                   <span class="err" data-i18n="err_consent2">অনুরোধ প্রকাশের জন্য সম্মতি আবশ্যক</span>
                 </div>
               </div>
-              <p style="margin:20px 0 0"><button class="btn btn-red" type="submit" data-i18n="req_btn">অনুরোধ জমা দিন</button></p>
+              <button type="button" class="more-toggle" data-more="reqForm">আরও তথ্য যোগ করুন (ঐচ্ছিক) ▾</button><p style="margin:8px 0 0"><button class="btn btn-red" type="submit" data-i18n="req_btn">অনুরোধ জমা দিন</button></p>
             </form>
           </div>
         </div>
@@ -822,22 +832,27 @@
           </div>
 
           <div id="authBox" style="padding-bottom:50px">
-            <div class="twocol">
+            <div class="guest-note"><b>লগইন ছাড়াই হবে!</b><br>রক্তদাতা নিবন্ধন ও রক্তের আবেদনে অ্যাকাউন্ট লাগবে না।<br><span style="display:inline-flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px"><a class="btn btn-red small" href="#/register">রক্তদাতা নিবন্ধন</a><a class="btn btn-quiet small" href="#/request">রক্তের আবেদন করুন</a></span></div>
+            <div class="easy-auth">
               <form class="formcard" id="loginForm" novalidate style="max-width:none">
-                <h2 style="font-size:20px;margin-bottom:14px" data-i18n="login_h">লগইন</h2>
+                <h2 style="font-size:22px;margin-bottom:6px" data-i18n="login_h">সহজ লগইন</h2><p style="color:var(--ink-3);margin:0 0 14px">শুধু আপনার ইমেইল দিন — পাসওয়ার্ড লাগবে না। ইমেইলে একটি লগইন লিংক যাবে, লিংকে চাপ দিলেই অ্যাকাউন্ট খুলবে / লগইন হবে।</p>
                 <div class="formnote" id="loginNote" role="alert"></div>
                 <div class="fgrid" style="grid-template-columns:1fr">
                   <div class="field"><label for="liEmail" data-i18n="li_email">ইমেইল আইডি</label><input id="liEmail" type="email" autocomplete="email" /><span class="err" data-i18n="err_li_email">সঠিক ইমেইল ঠিকানা দিন</span></div>
-                  <div class="field"><label for="liPass" data-i18n="li_pass">পাসওয়ার্ড</label><div class="pwwrap"><input id="liPass" type="password" autocomplete="current-password" /><button type="button" class="pwbtn" data-pwfor="liPass" aria-pressed="false" aria-label="পাসওয়ার্ড দেখান"><svg class="eye-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-shut" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.4 10.4 0 0 1 12 5c6.5 0 10 7 10 7a13.2 13.2 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.5 13.5 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg></button></div><span class="err" data-i18n="err_li_pass">পাসওয়ার্ড দিন</span><span class="hint" data-i18n="li_pass_hint">অ্যাকাউন্ট খোলার সময় এই ওয়েবসাইটের জন্য যে পাসওয়ার্ডটি বানিয়েছিলেন, সেটিই দিন — আপনার ইমেইল/Gmail-এর পাসওয়ার্ড নয়।</span></div>
+                  <details class="pass-login"><summary>পাসওয়ার্ড দিয়ে লগইন (পুরোনো অ্যাকাউন্ট / অ্যাডমিন)</summary><div class="field"><label for="liPass" data-i18n="li_pass">পাসওয়ার্ড</label><div class="pwwrap"><input id="liPass" type="password" autocomplete="current-password" /><button type="button" class="pwbtn" data-pwfor="liPass" aria-pressed="false" aria-label="পাসওয়ার্ড দেখান"><svg class="eye-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-shut" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.4 10.4 0 0 1 12 5c6.5 0 10 7 10 7a13.2 13.2 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.5 13.5 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg></button></div><span class="err" data-i18n="err_li_pass">পাসওয়ার্ড দিন</span><span class="hint" data-i18n="li_pass_hint">অ্যাকাউন্ট খোলার সময় এই ওয়েবসাইটের জন্য যে পাসওয়ার্ডটি বানিয়েছিলেন, সেটিই দিন — আপনার ইমেইল/Gmail-এর পাসওয়ার্ড নয়।</span></div>
                 </div>
-                <p style="margin:16px 0 0"><button class="btn btn-red" type="submit" data-i18n="login_btn">লগইন করুন</button></p>
+                </details>
+                <p style="margin:16px 0 0"><button class="btn btn-red" type="button" id="emailLinkBtn" style="width:100%">✉️ ইমেইলে লগইন লিংক পাঠান</button></p>
+                <div class="orline">অথবা</div>
+                <button type="button" class="googlebtn" id="googleBtn"><span style="font-weight:900;color:#4285f4">G</span> Google দিয়ে লগইন</button>
+                <p style="margin:14px 0 0;text-align:center"><button type="button" class="more-toggle" id="forgotBtn">পাসওয়ার্ড ভুলে গেছেন?</button>
+                <button class="btn btn-quiet small" type="submit" data-i18n="login_btn">পাসওয়ার্ড দিয়ে লগইন করুন</button></p>
               </form>
               <form class="formcard" id="signupForm" novalidate style="max-width:none">
-                <h2 style="font-size:20px;margin-bottom:14px" data-i18n="signup_h">নতুন অ্যাকাউন্ট</h2>
+                <h2 style="font-size:20px;margin-bottom:14px" data-i18n="signup_h">নতুন অ্যাকাউন্ট (পাসওয়ার্ড দিয়ে)</h2><p style="color:var(--ink-3);margin:0 0 12px">সাধারণত দরকার নেই — উপরে শুধু ইমেইল দিলেই অ্যাকাউন্ট খুলবে।</p>
                 <div class="formnote" id="signupNote" role="alert"></div>
                 <div class="fgrid" style="grid-template-columns:1fr">
                   <div class="field"><label for="suFullName" data-i18n="su_fullname">আপনার পুরো নাম</label><input id="suFullName" type="text" autocomplete="name" /><span class="err" data-i18n="err_su_fullname">আপনার পুরো নামটি লিখুন (কমপক্ষে ৩ অক্ষর)</span></div>
-                  <div class="field"><label for="suName" data-i18n="su_name">ইউজারনেম</label><input id="suName" type="text" autocomplete="username" /><span class="err" data-i18n="err_su_name">একটি ইউজারনেম দিন (কমপক্ষে ৩ অক্ষর, স্পেস ছাড়া)</span></div>
                   <div class="field"><label for="suEmail" data-i18n="su_email">ইমেইল আইডি</label><input id="suEmail" type="email" autocomplete="email" /><span class="err" data-i18n="err_su_email">সঠিক ইমেইল ঠিকানা দিন</span></div>
                   <div class="field"><label for="suPass" data-i18n="su_pass">নতুন পাসওয়ার্ড বানান (কমপক্ষে ৬ অক্ষর)</label><div class="pwwrap"><input id="suPass" type="password" autocomplete="new-password" /><button type="button" class="pwbtn" data-pwfor="suPass" aria-pressed="false" aria-label="পাসওয়ার্ড দেখান"><svg class="eye-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-shut" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.4 10.4 0 0 1 12 5c6.5 0 10 7 10 7a13.2 13.2 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.5 13.5 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg></button></div><span class="err" data-i18n="err_su_pass">কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন</span><span class="hint" data-i18n="su_pass_hint">এই পাসওয়ার্ডটি শুধু এই ওয়েবসাইটের জন্য নতুন করে বানান — আপনার ইমেইল/Gmail-এর পাসওয়ার্ড এখানে দেবেন না। ইমেইলের পাসওয়ার্ড জানা না থাকলেও কোনো সমস্যা নেই; শুধু এই নতুন পাসওয়ার্ডটি মনে রাখলেই হবে।</span></div>
                 </div>
@@ -1667,7 +1682,9 @@
         'auth/email-already-in-use': ['এই ইমেইলে ইতিমধ্যে অ্যাকাউন্ট আছে। লগইন করুন।', 'An account already exists for this email. Please log in.'],
         'auth/too-many-requests': ['অনেকবার চেষ্টা করা হয়েছে — কিছুক্ষণ অপেক্ষা করে আবার চেষ্টা করুন।', 'Too many attempts — please wait a while and try again.'],
         'auth/network-request-failed': ['ইন্টারনেট সংযোগে সমস্যা — সংযোগ যাচাই করে আবার চেষ্টা করুন।', 'Network problem — check your connection and try again.'],
-        'auth/operation-not-allowed': ['এই লগইন পদ্ধতি এখনো চালু করা হয়নি। অ্যাডমিনকে জানান।', 'This sign-in method is not enabled yet. Please tell the admin.'],
+        'auth/operation-not-allowed': ['ইমেইল লিংক লগইন এখনো চালু করা হয়নি — আপাতত Google দিয়ে লগইন করুন। অ্যাডমিন Firebase-এ Email Link চালু করলেই এটি কাজ করবে।', 'Email-link sign-in is not enabled yet — please use Google for now.'],
+        'auth/popup-closed-by-user': ['লগইন উইন্ডো বন্ধ হয়ে গেছে। আবার চেষ্টা করুন।', 'Login window was closed. Please try again.'],
+        'auth/invalid-action-code': ['লগইন লিংকটির মেয়াদ শেষ বা আগেই ব্যবহার হয়েছে। নতুন লিংক পাঠান।', 'This login link expired or was already used. Send a new one.'],
         'permission-denied': ['অনুমতি নেই — এই কাজটি করার অধিকার আপনার অ্যাকাউন্টে নেই।', 'Permission denied — your account is not allowed to do this.'],
         'unavailable': ['সার্ভার এখন পাওয়া যাচ্ছে না — কিছুক্ষণ পর আবার চেষ্টা করুন।', 'The server is unavailable right now — please try again shortly.'],
         'not-found': ['তথ্যটি পাওয়া যায়নি — হয়তো মুছে ফেলা হয়েছে।', 'The record was not found — it may have been deleted.'],
@@ -2490,6 +2507,13 @@ function sendTopicPush_(topic, title, message) {
         setStrip();
         subscribePublic();
         state.auth.onAuthStateChanged(onAuth);
+        try {
+          if(state.auth.isSignInWithEmailLink(location.href)){
+            let em = null; try { em = localStorage.getItem('bloodlinkEmailForSignIn'); } catch(e){}
+            if(!em) em = window.prompt(state.lang==='en' ? 'Enter the email you used for the login link:' : 'লগইন লিংকের জন্য যে ইমেইল দিয়েছিলেন, সেটি আবার দিন:');
+            if(em){ state.auth.signInWithEmailLink(em, location.href).then(() => { try { localStorage.removeItem('bloodlinkEmailForSignIn'); } catch(e){} history.replaceState(null,'',location.pathname+'#/dashboard'); }).catch(err => { console.warn('email link', err); alert(fbError(err)); }); }
+          }
+        } catch(e){ console.warn('email link check', e); }
         startProbe();
         return true;
       } catch(e){
@@ -2605,7 +2629,7 @@ function sendTopicPush_(topic, title, message) {
       $('dashBox').style.display = user ? 'block' : 'none';
       if(user){
         $('dashEmail').textContent = user.displayName ? user.displayName + ' (' + (user.email || '') + ')' : (user.email || '');
-        state.db.collection('users').doc(user.uid).set({ email: user.email || '', lastLogin: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true }).catch(() => {});
+        (async () => { try { const ref = state.db.collection('users').doc(user.uid); const doc = await ref.get(); if(!doc.exists) await ref.set({ email: user.email || '', name: user.displayName || '', role: 'member', createdAt: firebase.firestore.FieldValue.serverTimestamp(), lastLogin: firebase.firestore.FieldValue.serverTimestamp() }); else await ref.set({ email: user.email || '', lastLogin: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true }); } catch(e){} })();
         subscribeUser(user);
       } else {
         state.role = 'member'; state.profile = null; state.history = []; state.notifs = [];
@@ -2736,6 +2760,39 @@ function sendTopicPush_(topic, title, message) {
         btn.disabled = false;
       });
 
+      /* more-options toggles */
+      document.querySelectorAll('[data-more]').forEach(b=>b.addEventListener('click',()=>{ const f=$(b.getAttribute('data-more')); if(f) f.classList.toggle('show-optional'); }));
+
+      /* passwordless email link + google + forgot */
+      const emailLinkBtn = $('emailLinkBtn');
+      if(emailLinkBtn) emailLinkBtn.addEventListener('click', async () => {
+        hideNote('loginNote');
+        const email = $('liEmail').value.trim();
+        if(!EMAIL_RE.test(email)){ setInvalid($('liEmail'), true); showNote('loginNote','err', state.lang==='en' ? 'Enter your email address.' : 'আপনার ইমেইল ঠিকানাটি দিন।'); return; }
+        if(!state.connected || !state.auth){ showNote('loginNote','err', notConnectedMsg()); return; }
+        emailLinkBtn.disabled = true;
+        try {
+          await state.auth.sendSignInLinkToEmail(email, { url: location.origin + location.pathname + '#/dashboard', handleCodeInApp: true });
+          try { localStorage.setItem('bloodlinkEmailForSignIn', email); } catch(e){}
+          showNote('loginNote','ok', state.lang==='en' ? 'Login link sent! Open your email and tap the link — no password needed. Check spam/promotions too.' : 'লগইন লিংক পাঠানো হয়েছে! ইমেইল খুলে লিংকে চাপ দিন — পাসওয়ার্ড লাগবে না। স্প্যাম/প্রমোশন ফোল্ডারও দেখুন।');
+        } catch(err){ showNote('loginNote','err', fbError(err)); }
+        emailLinkBtn.disabled = false;
+      });
+      const googleBtn = $('googleBtn');
+      if(googleBtn) googleBtn.addEventListener('click', async () => {
+        hideNote('loginNote');
+        if(!state.connected || !state.auth){ showNote('loginNote','err', notConnectedMsg()); return; }
+        try { await state.auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()); }
+        catch(err){ if(err && (err.code==='auth/popup-blocked' || err.code==='auth/cancelled-popup-request')){ try { await state.auth.signInWithRedirect(new firebase.auth.GoogleAuthProvider()); } catch(e2){ showNote('loginNote','err', fbError(e2)); } } else showNote('loginNote','err', fbError(err)); }
+      });
+      const forgotBtn = $('forgotBtn');
+      if(forgotBtn) forgotBtn.addEventListener('click', async () => {
+        const email = $('liEmail').value.trim();
+        if(!EMAIL_RE.test(email)){ showNote('loginNote','err', state.lang==='en' ? 'Enter your email first.' : 'আগে ইমেইল ঠিকানাটি দিন।'); return; }
+        try { await state.auth.sendPasswordResetEmail(email); showNote('loginNote','ok', state.lang==='en' ? 'Password reset email sent.' : 'পাসওয়ার্ড বদলানোর ইমেইল পাঠানো হয়েছে।'); }
+        catch(err){ showNote('loginNote','err', fbError(err)); }
+      });
+
       /* auth */
       $('loginForm').addEventListener('submit', async e => {
         e.preventDefault(); hideNote('loginNote');
@@ -2749,19 +2806,17 @@ function sendTopicPush_(topic, title, message) {
       });
       $('signupForm').addEventListener('submit', async e => {
         e.preventDefault(); hideNote('signupNote');
-        const uname = $('suName').value.trim();
         const fullName = $('suFullName').value.trim();
         let ok = true;
         ok = setInvalid($('suFullName'), fullName.length < 3) && ok;
-        ok = setInvalid($('suName'), !/^\S{3,30}$/.test(uname)) && ok;
         ok = setInvalid($('suEmail'), !EMAIL_RE.test($('suEmail').value.trim())) && ok;
         ok = setInvalid($('suPass'), $('suPass').value.length < 6) && ok;
         if(!ok){ showNote('signupNote','err', state.lang==='en' ? 'Please fix the highlighted fields.' : 'চিহ্নিত ঘরগুলো ঠিক করুন।'); return; }
         if(!state.connected){ showNote('signupNote','err', notConnectedMsg()); return; }
         try {
           const cred = await state.auth.createUserWithEmailAndPassword($('suEmail').value.trim(), $('suPass').value);
-          try { await cred.user.updateProfile({ displayName: uname }); } catch(e){ /* username is also saved in the user record below */ }
-          await state.db.collection('users').doc(cred.user.uid).set({ email: cred.user.email, name: fullName, username: uname, role: 'member', createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+          try { await cred.user.updateProfile({ displayName: fullName }); } catch(e){ /* username is also saved in the user record below */ }
+          await state.db.collection('users').doc(cred.user.uid).set({ email: cred.user.email, name: fullName, role: 'member', createdAt: firebase.firestore.FieldValue.serverTimestamp() });
           showNote('signupNote','ok', state.lang==='en' ? 'Account created. You are now signed in.' : 'অ্যাকাউন্ট তৈরি হয়েছে। আপনি এখন লগইন অবস্থায় আছেন।');
         } catch(err){ showNote('signupNote','err', fbError(err)); }
       });
