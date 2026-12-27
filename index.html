@@ -284,6 +284,31 @@
         html{scroll-behavior:auto}
         *{transition:none!important;animation:none!important}
       }
+
+      /* mobile overflow fix 2026-12-28 */
+      html,body{max-width:100%;overflow-x:clip}
+      body{position:relative}
+      img,video,iframe,svg{max-width:100%}
+      .wrap{width:100%}
+      .hero .wrap>*,.stats>*,.groups>*,.steps>*,.cards>*,.twocol>*,.dashgrid>*,footer.site .cols>*{min-width:0}
+      .tablewrap{max-width:100%}
+      .filters .field{min-width:min(150px,100%)}
+      .cta-row .btn{max-width:100%;white-space:normal;text-align:center}
+      @media (max-width:480px){
+        .topbar{gap:5px}
+        .brand{flex:1 1 auto;overflow:hidden}
+        .brand .mark{width:28px;height:28px}
+        .brand .name{font-size:16px}
+        .langtoggle{flex:0 1 auto}
+        .langtoggle button{padding:5px 6px;font-size:12.5px}
+        .topauth{padding:6px 8px;font-size:13.5px}
+        .burger{width:34px;height:34px}
+        .hero h1{font-size:29px;overflow-wrap:break-word}
+        .hero p.lede{font-size:17px}
+        .cta-row{flex-direction:column;align-items:stretch}
+        .cta-row .btn{width:100%}
+        .dbstrip .wrap{overflow-wrap:anywhere}
+      }
     </style>
   </head>
   <body>
