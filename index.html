@@ -322,7 +322,7 @@
       @media(prefers-color-scheme:dark){.hero h1{color:#fff}}
       .hero h1 .hl{color:var(--red)}
       .hero p.lede{color:var(--ink-2);font-size:17px;margin:12px 0 20px}
-      .hero .cta-row{flex-direction:row!important;flex-wrap:wrap}
+      .hero .cta-row{flex-direction:row!important;flex-wrap:nowrap;gap:10px}.hero .cta-row .btn{flex:1;white-space:nowrap}
       .hero .cta-row .btn{width:auto!important;border-radius:999px;padding:13px 20px}
       .hero-drop{display:flex;justify-content:center}
       .hero-drop svg{width:min(150px,32vw);filter:drop-shadow(0 16px 20px rgba(198,40,40,.28))}
@@ -399,8 +399,8 @@
             <h1>চন্দনাইশের<br><span class="hl">রক্তদাতা</span></h1>
             <p class="lede">গ্রুপ বেছে নিন, তারপর রক্তদাতাকে ফোন করুন।</p>
             <div class="cta-row">
-              <a class="btn btn-red" href="#donors" onclick="document.getElementById('donors').scrollIntoView({behavior:'smooth'});return false;">রক্তদাতা খুঁজুন</a>
-              <a class="btn btn-outline" href="#/register">রক্তদাতা হোন</a>
+              <a class="btn btn-red" href="#/register">রক্তদাতা নিবন্ধন</a>
+              <a class="btn btn-outline" href="#/request">রক্তের আবেদন করুন</a>
             </div>
           </div>
           <div class="hero-drop" aria-hidden="true"><svg viewBox="0 0 48 48"><defs><linearGradient id="dg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6b6b"/><stop offset="1" stop-color="#b71c1c"/></linearGradient></defs><path d="M24 2C24 2 8 20 8 30a16 16 0 0 0 32 0C40 20 24 2 24 2Z" fill="url(#dg)"/><ellipse cx="18" cy="29" rx="4" ry="7" fill="#fff" opacity=".28" transform="rotate(-18 18 29)"/></svg></div>
